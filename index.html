@@ -222,5 +222,43 @@ window.scrollTo(0,0);
 }
 update();setInterval(update,1000);
 </script>
+  
+<script>
+function loadTelegramProfile() {
+    const tg = window.Telegram?.WebApp;
+
+    if (!tg) {
+        console.log("Telegram WebApp SDK not available");
+        return;
+    }
+
+    tg.ready();
+    tg.expand();
+
+    const user = tg.initDataUnsafe?.user;
+
+    if (!user) {
+        console.log("Telegram user data not available");
+        return;
+    }
+
+    document.getElementById("telegramUserId").textContent =
+        user.id || "Not available";
+
+    document.getElementById("telegramUsername").textContent =
+        user.username ? "@" + user.username : "Not set";
+
+    document.getElementById("telegramFirstName").textContent =
+        user.first_name || "Not available";
+
+    const welcome = document.getElementById("welcomeName");
+    if (welcome) {
+        welcome.textContent = "Welcome, " + (user.first_name || "User");
+    }
+}
+
+document.addEventListener("DOMContentLoaded", loadTelegramProfile);
+</script>
+
 </body>
 </html>
