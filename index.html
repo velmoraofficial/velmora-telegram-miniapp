@@ -1,7 +1,8 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>VELMORA</title>
@@ -52,7 +53,7 @@ h2{font:400 19px Marcellus,Georgia,serif;margin:24px 2px 12px;color:var(--silver
 .card small{margin-top:8px;font-size:10px;color:#cfc4d4;text-align:center}
 .panel{padding:22px 18px;text-align:center}.panel h2{margin:0 0 8px;font-size:23px}
 .row{display:flex;justify-content:space-between;gap:12px;text-align:left;padding:15px 2px;border-bottom:1px solid var(--line);font-size:13px}
-.row:last-child{border:0}.row span{color:var(--muted)}.row b{text-align:right}
+.row:last-child{border:0}.row span{color:var(--muted)}.row b{text-align:right;overflow-wrap:anywhere}
 .note{margin-top:14px;text-align:center}
 nav{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));max-width:440px;margin:auto;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:7px;border-radius:24px;background:#15111ee8;border:1px solid var(--line);backdrop-filter:blur(22px);box-shadow:0 12px 34px #000b;z-index:5}
 nav button{background:none;border:1px solid transparent;border-radius:17px;color:var(--muted);font:600 11px Manrope,Arial,sans-serif;padding:8px 0;cursor:pointer;transition:.2s}
@@ -60,7 +61,6 @@ nav button span{display:block;font-size:20px;margin-bottom:3px}
 nav button.active{color:#ffdbe8;background:linear-gradient(145deg,#9b3259,#40203a);border-color:#eaa0bd55;box-shadow:0 0 18px #a8325c66}
 button:focus-visible{outline:2px solid var(--silver);outline-offset:3px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-/* coin fit + colour grade */
 body{background:#07060a}
 body:before{background:radial-gradient(circle at 50% 30%,#7a1f4238,transparent 38%),radial-gradient(circle at 0 0,#3b215c30,transparent 45%),radial-gradient(circle at 100% 100%,#5c163040,transparent 50%),linear-gradient(#0c0a11,#060508)}
 .coin{overflow:hidden;background:#050507;border:4px solid #d9dce8;box-shadow:0 0 0 4px #7d2445,0 0 38px #b0305f80,0 0 80px #7a1f4255}
@@ -72,7 +72,6 @@ body:before{background:radial-gradient(circle at 50% 30%,#7a1f4238,transparent 3
 .status,.speed{color:#f0a9c3}
 nav{background:#100d15f2}
 @media(max-height:800px){.stage{zoom:.82}.mine{padding-top:6px}.wallet{padding:10px 20px}.timer{font-size:30px}}
-/* orbit layout */
 .chip{width:100%;display:flex;align-items:center;gap:12px;padding:11px 14px;color:#fff;font-family:Manrope,Arial,sans-serif;text-align:left;cursor:pointer}
 .chip img{width:42px;height:42px;border-radius:50%;object-fit:cover}
 .chip span{flex:1}.chip small,.stats small{display:block;font-size:10px;color:var(--muted)}
@@ -99,7 +98,7 @@ nav{background:#100d15f2}
 <section id="mining" class="page active">
 <button class="glass chip" onclick="go(3)">
 <img src="Futuristic Metallic V Emblem.png" alt="">
-<span><small>Demo User · total balance</small><b id="balance">0.00 V</b></span><em>›</em>
+<span><small id="welcomeName">Telegram user · total balance</small><b id="balance">0.00 V</b></span><em>›</em>
 </button>
 <div class="mine orbit">
 <div class="stage" id="ring">
@@ -142,8 +141,9 @@ nav{background:#100d15f2}
 </section>
 <section id="profile" class="page">
 <div class="glass panel"><h2>Your profile</h2>
-<div class="row"><span>User ID</span><b>Demo User</b></div>
-<div class="row"><span>Username</span><b>Not connected</b></div>
+<div class="row"><span>User ID</span><b id="telegramUserId">Not connected</b></div>
+<div class="row"><span>Username</span><b id="telegramUsername">Not connected</b></div>
+<div class="row"><span>First name</span><b id="telegramFirstName">Not connected</b></div>
 <div class="row"><span>Total points</span><b id="profileBalance">0.00 V</b></div>
 <div class="row"><span>Mining speed</span><b>1 V/hour</b></div>
 <div class="row"><span>Invite code</span><b>Coming soon</b></div>
@@ -162,6 +162,23 @@ const duration=12*60*60*1000;
 let data={points:0,start:null,claimed:true};
 try{data=JSON.parse(localStorage.getItem(KEY))||data}catch(e){}
 const $=id=>document.getElementById(id);
+
+// Telegram profile: display only. Backend verification is still required.
+function loadTelegramProfile(){
+const tg=window.Telegram&&window.Telegram.WebApp;
+if(tg){
+tg.ready();
+tg.expand();
+}
+const user=tg&&tg.initDataUnsafe&&tg.initDataUnsafe.user;
+if(!user)return;
+$("telegramUserId").textContent=user.id??"Not available";
+$("telegramUsername").textContent=user.username?"@"+user.username:"No username set";
+$("telegramFirstName").textContent=user.first_name||"Not available";
+$("welcomeName").textContent=(user.first_name||"Telegram user")+" · total balance";
+}
+loadTelegramProfile();
+
 function save(){try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){}}
 function coinClick(){
 if(data.start&&!data.claimed)return;
@@ -186,7 +203,6 @@ $("status").textContent=done?"Session complete!":running?"Mining active":"Tap th
 $("hint").textContent=done?"Your rewards are ready to claim.":running?"Your 12-hour session is running.":"12-hour mining session";
 $("claim").disabled=!done;
 }
-// Paste your official https:// links between the quotes
 const LINKS={telegram:"",x:""};
 function openLink(name,button){
 const note=button.nextElementSibling;
