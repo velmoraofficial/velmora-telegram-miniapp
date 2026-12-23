@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -154,13 +153,14 @@ body:before{background:radial-gradient(circle at 50% 30%,#7a1f4238,transparent 3
 </div>
 <div class="glass panel" style="margin-top:14px">
 <h2>Diagnostic (temporary)</h2>
-<div class="row"><span>Build</span><b>diag-1</b></div>
+<div class="row"><span>Build</span><b>diag-2</b></div>
 <div class="row"><span>Telegram SDK available</span><b id="dSdk">No</b></div>
 <div class="row"><span>Platform</span><b id="dPlatform">-</b></div>
 <div class="row"><span>Version</span><b id="dVersion">-</b></div>
 <div class="row"><span>Launch data in URL</span><b id="dHash">-</b></div>
 <div class="row"><span>initData received</span><b id="dInit">No</b></div>
 <div class="row"><span>Telegram user available</span><b id="dUser">No</b></div>
+<div class="row"><span>User readable from URL</span><b id="dUrl">No</b></div>
 </div>
 </section>
 </main>
@@ -185,18 +185,26 @@ try {
 const $ = id => document.getElementById(id);
 
 // TELEGRAM PROFILE CONNECTION
+// Fallback if the Telegram script does not load: read the launch data from the URL.
+// Unverified data: fine for showing a name, never for giving rewards.
+function userFromUrl() {
+    try {
+        const launch = new URLSearchParams(location.hash.slice(1)).get("tgWebAppData");
+        return JSON.parse(new URLSearchParams(launch || "").get("user"));
+    } catch(e) {
+        return null;
+    }
+}
+
 function loadTelegramProfile() {
     const tg = window.Telegram && window.Telegram.WebApp;
 
-    if (!tg) {
-        console.log("Telegram SDK not available");
-        return false;
+    if (tg) {
+        tg.ready();
+        tg.expand();
     }
 
-    tg.ready();
-    tg.expand();
-
-    const user = tg.initDataUnsafe && tg.initDataUnsafe.user;
+    const user = (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) || userFromUrl();
 
     if (!user) {
         console.log("Telegram user data not received yet");
@@ -343,6 +351,7 @@ function diagnose() {
     const tg = window.Telegram && window.Telegram.WebApp;
     const yn = v => v ? "Yes" : "No";
     $("dSdk").textContent = yn(tg);
+    $("dUrl").textContent = yn(userFromUrl());
     $("dPlatform").textContent = tg ? tg.platform : "-";
     $("dVersion").textContent = tg ? tg.version : "-";
     $("dHash").textContent = yn(launchHadData);
