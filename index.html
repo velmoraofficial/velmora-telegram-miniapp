@@ -59,6 +59,34 @@ nav button span{display:block;font-size:20px;margin-bottom:3px}
 nav button.active{color:#ffdbe8;background:linear-gradient(145deg,#9b3259,#40203a);border-color:#eaa0bd55;box-shadow:0 0 18px #a8325c66}
 button:focus-visible{outline:2px solid var(--silver);outline-offset:3px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* coin fit + colour grade */
+body{background:#07060a}
+body:before{background:radial-gradient(circle at 50% 30%,#7a1f4238,transparent 38%),radial-gradient(circle at 0 0,#3b215c30,transparent 45%),radial-gradient(circle at 100% 100%,#5c163040,transparent 50%),linear-gradient(#0c0a11,#060508)}
+.coin{overflow:hidden;background:#050507;border:4px solid #d9dce8;box-shadow:0 0 0 4px #7d2445,0 0 38px #b0305f80,0 0 80px #7a1f4255}
+.coin img{width:100%;height:100%;object-fit:cover;border-radius:50%;transform:scale(1.07)}
+.coin:after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:inset 0 0 14px 4px #000a;pointer-events:none}
+.logo{border-radius:50%;object-fit:cover}
+.glass{background:linear-gradient(145deg,#2a1a26cc,#121018cc);border-color:#d9dce826}
+.wave{border-color:#c9567f}
+.status,.speed{color:#f0a9c3}
+nav{background:#100d15f2}
+@media(max-height:800px){.stage{zoom:.82}.mine{padding-top:6px}.wallet{padding:10px 20px}.timer{font-size:30px}}
+/* orbit layout */
+.chip{width:100%;display:flex;align-items:center;gap:12px;padding:11px 14px;color:#fff;font-family:Manrope,Arial,sans-serif;text-align:left;cursor:pointer}
+.chip img{width:42px;height:42px;border-radius:50%;object-fit:cover}
+.chip span{flex:1}.chip small,.stats small{display:block;font-size:10px;color:var(--muted)}
+.chip b{font-size:19px}.chip em{font-style:normal;font-size:24px;color:var(--rose)}
+.orbit{position:relative;isolation:isolate}
+.orbit:before{content:"";position:absolute;z-index:-1;left:50%;top:144px;width:370px;height:370px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 8% 40%,#e8a45c 0 6px,transparent 8px),radial-gradient(circle at 88% 70%,#8066c4 0 9px,transparent 11px),radial-gradient(circle at 76% 14%,#d9dce8 0 3px,transparent 5px),repeating-radial-gradient(circle,transparent 0 34px,#d9dce80d 35px 36px)}
+.stats{display:grid;grid-template-columns:1fr 1fr;margin:12px 0;padding:12px 0;border-block:1px solid var(--line)}
+.stats div+div{border-left:1px solid var(--line)}
+.stats b{display:block;font-size:20px;margin-top:3px;font-variant-numeric:tabular-nums}
+.stats .timer{font-size:20px;letter-spacing:1px;margin:3px 0 0}
+.orbit .speed{display:inline-block;margin-bottom:8px;background:#1b1119}
+.claim:disabled{opacity:.45;box-shadow:none;cursor:default}
+.dock{display:grid;grid-template-columns:repeat(3,1fr);margin-top:14px;padding:6px}
+.dock button{background:none;border:0;color:var(--silver);font:600 11px Manrope,Arial,sans-serif;padding:8px;cursor:pointer}
+.dock i{display:block;font-style:normal;font-size:22px;margin-bottom:4px}
 </style>
 </head>
 <body>
@@ -68,11 +96,11 @@ button:focus-visible{outline:2px solid var(--silver);outline-offset:3px}
 </header>
 <main>
 <section id="mining" class="page active">
-<div class="glass wallet">
-<div><div class="muted">Your total balance</div><div class="balance" id="balance">0.00 V</div></div>
-<div class="speed">1 V / hour</div>
-</div>
-<div class="mine">
+<button class="glass chip" onclick="go(3)">
+<img src="Futuristic Metallic V Emblem.png" alt="">
+<span><small>Demo User · total balance</small><b id="balance">0.00 V</b></span><em>›</em>
+</button>
+<div class="mine orbit">
 <div class="stage" id="ring">
 <div class="wave"></div><div class="wave"></div><div class="wave"></div>
 <svg viewBox="0 0 212 212" aria-hidden="true">
@@ -83,9 +111,18 @@ button:focus-visible{outline:2px solid var(--silver);outline-offset:3px}
 <button class="coin" onclick="coinClick()" aria-label="Start 12-hour mining session"><img src="Futuristic Metallic V Emblem.png" alt="VELMORA COIN"></button>
 </div>
 <div class="status" id="status">Tap the coin to start mining</div>
-<div class="timer" id="timer">12:00:00</div>
+<div class="stats">
+<div><small>Mined this session</small><b id="session">0.0000 V</b></div>
+<div><small>Time left</small><b class="timer" id="timer">12:00:00</b></div>
+</div>
+<div class="speed">⚡ 1 V / hour</div>
 <div class="muted" id="hint">12-hour mining session</div>
-<button class="claim" id="claim" onclick="claimRewards()" hidden>Claim rewards</button>
+<button class="claim" id="claim" onclick="claimRewards()" disabled>Claim rewards</button>
+</div>
+<div class="glass dock">
+<button onclick="document.querySelector('.cards').scrollIntoView({behavior:'smooth',block:'center'})"><i>🎁</i>Tasks</button>
+<button onclick="go(2)"><i>🚀</i>Boost</button>
+<button onclick="go(1)"><i>🤝</i>Team</button>
 </div>
 <h2>Daily activities</h2>
 <div class="cards">
@@ -138,6 +175,7 @@ const running=Boolean(data.start&&!data.claimed);
 const left=running?Math.max(0,duration-(Date.now()-data.start)):duration;
 const done=running&&left===0;
 const h=Math.floor(left/3600000),m=Math.floor(left%3600000/60000),s=Math.floor(left%60000/1000);
+$("session").textContent=((duration-left)/3600000).toFixed(4)+" V";
 $("balance").textContent=$("profileBalance").textContent=data.points.toFixed(2)+" V";
 $("timer").textContent=[h,m,s].map(x=>String(x).padStart(2,"0")).join(":");
 $("ring").classList.toggle("active",running);
@@ -145,7 +183,7 @@ $("progress").style.strokeDashoffset=100-(duration-left)/duration*100;
 $("progress").style.opacity=left<duration?1:0;
 $("status").textContent=done?"Session complete!":running?"Mining active":"Tap the coin to start mining";
 $("hint").textContent=done?"Your rewards are ready to claim.":running?"Your 12-hour session is running.":"12-hour mining session";
-$("claim").hidden=!done;
+$("claim").disabled=!done;
 }
 // Paste your official https:// links between the quotes
 const LINKS={telegram:"",x:""};
@@ -157,6 +195,7 @@ window.open(LINKS[name],"_blank","noopener");
 document.querySelectorAll(".card button[onclick^=openLink]").forEach(b=>{
 if(LINKS[b.getAttribute("onclick").split("'")[1]])b.nextElementSibling.textContent="Official link";
 });
+function go(n){showPage(["mining","community","referrals","profile"][n],document.querySelectorAll("nav button")[n])}
 function showPage(id,button){
 document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
 $(id).classList.add("active");
