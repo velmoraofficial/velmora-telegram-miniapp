@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -35,6 +36,7 @@ svg{position:absolute;width:212px;height:212px;transform:rotate(-90deg)}
 circle{fill:none;stroke-width:3}
 .coin{position:relative;width:184px;height:184px;border-radius:50%;cursor:pointer;padding:0;display:grid;place-items:center;color:inherit;border:4px solid #d9dce8;background:#050507;box-shadow:0 0 0 4px #7d2445,0 0 38px #b0305f80,0 0 80px #7a1f4255;transition:transform .15s;overflow:hidden}
 .coin:active{transform:scale(.95)}
+.coin:disabled{cursor:default;opacity:.7}
 .coin img{width:100%;height:100%;object-fit:cover;border-radius:50%;transform:scale(1.07)}
 .coin:after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:inset 0 0 14px 4px #000a;pointer-events:none}
 .status{font-weight:800;color:#f0a9c3;font-size:14px}
@@ -91,7 +93,6 @@ body:before{background:radial-gradient(circle at 50% 30%,#7a1f4238,transparent 3
 
 <main>
 <section id="mining" class="page active">
-
 <button class="glass chip" onclick="go(3)">
 <img src="Futuristic Metallic V Emblem.png" alt="">
 <span><small id="welcomeName">Telegram user · total balance</small><b id="balance">0.00 V</b></span><em>›</em>
@@ -105,7 +106,7 @@ body:before{background:radial-gradient(circle at 50% 30%,#7a1f4238,transparent 3
 <circle cx="106" cy="106" r="102" stroke="#ffffff14"/>
 <circle id="progress" cx="106" cy="106" r="102" stroke="url(#g)" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/>
 </svg>
-<button class="coin" onclick="coinClick()" aria-label="Start 12-hour mining session"><img src="Futuristic Metallic V Emblem.png" alt="VELMORA COIN"></button>
+<button class="coin" id="coin" onclick="coinClick()" aria-label="Start 12-hour mining session" disabled><img src="Futuristic Metallic V Emblem.png" alt="VELMORA COIN"></button>
 </div>
 
 <div class="status" id="status">Tap the coin to start mining</div>
@@ -162,33 +163,21 @@ body:before{background:radial-gradient(circle at 50% 30%,#7a1f4238,transparent 3
 </nav>
 
 <script>
-// Each Telegram account gets its own saved balance on this device
-const tgUser = window.Telegram?.WebApp?.initDataUnsafe?.user || userFromUrl();
-const KEY = tgUser ? "velmora_demo_v2_" + tgUser.id : "velmora_demo_v2";
+// VELMORA: Telegram identity is verified by the Supabase Edge Function.
+// This Publishable Key is intended for browser use. Never put a Secret key or BotFather token here.
+const SUPABASE_FUNCTION_URL = "https://xbisgjjybwrmeommzpre.supabase.co/functions/v1/telegram-auth";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_iStKwJJ25QnVjJHFvwpieg_jchjL7OR";
 
-// Move the old shared balance to the first Telegram user, once
-if (tgUser) {
-    try {
-        const old = localStorage.getItem("velmora_demo_v2");
-        if (old && !localStorage.getItem(KEY)) {
-            localStorage.setItem(KEY, old);
-            localStorage.removeItem("velmora_demo_v2");
-        }
-    } catch(e) {}
-}
 const duration = 12 * 60 * 60 * 1000;
-
-let data = {points:0,start:null,claimed:true};
-
-try {
-    data = JSON.parse(localStorage.getItem(KEY)) || data;
-} catch(e) {}
-
 const $ = id => document.getElementById(id);
 
-// TELEGRAM PROFILE CONNECTION
-// Fallback if the Telegram script does not load: read the launch data from the URL.
-// Unverified data: fine for showing a name, never for giving rewards.
+let tgUser = null;
+let KEY = "velmora_demo_v2";
+let authReady = false;
+let authMessage = "Connecting securely to Telegram…";
+let data = {points:0,start:null,claimed:true};
+
+// Keep the existing URL fallback approach. The raw Telegram data is verified by the server.
 function userFromUrl() {
     try {
         const launch = new URLSearchParams(location.hash.slice(1)).get("tgWebAppData");
@@ -198,54 +187,135 @@ function userFromUrl() {
     }
 }
 
-function loadTelegramProfile() {
+function getTelegramInitData() {
+    const tg = window.Telegram && window.Telegram.WebApp;
+
+    if (tg && typeof tg.initData === "string" && tg.initData) {
+        return tg.initData;
+    }
+
+    // Fallback for phones where the Telegram SDK does not load.
+    try {
+        return new URLSearchParams(location.hash.slice(1)).get("tgWebAppData") || "";
+    } catch(e) {
+        return "";
+    }
+}
+
+function loadUserData(user) {
+    KEY = "velmora_demo_v2_" + user.id;
+
+    // Preserve the one-time migration from the old shared demo balance.
+    try {
+        const old = localStorage.getItem("velmora_demo_v2");
+        if (old && !localStorage.getItem(KEY)) {
+            localStorage.setItem(KEY, old);
+            localStorage.removeItem("velmora_demo_v2");
+        }
+    } catch(e) {}
+
+    try {
+        data = JSON.parse(localStorage.getItem(KEY)) || {points:0,start:null,claimed:true};
+    } catch(e) {
+        data = {points:0,start:null,claimed:true};
+    }
+}
+
+function loadTelegramProfile(user) {
     const tg = window.Telegram && window.Telegram.WebApp;
 
     if (tg) {
-        tg.ready();
-        tg.expand();
-    }
-
-    const user = (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) || userFromUrl();
-
-    if (!user) {
-        console.log("Telegram user data not received yet");
-        return false;
+        try {
+            tg.ready();
+            tg.expand();
+        } catch(e) {}
     }
 
     $("telegramUserId").textContent = user.id || "Not available";
-
-    $("telegramUsername").textContent =
-        user.username ? "@" + user.username : "No username set";
-
-    $("telegramFirstName").textContent =
-        user.first_name || "Not available";
-
-    $("welcomeName").textContent =
-        (user.first_name || "Telegram user") + " · total balance";
-
-    console.log("Telegram profile connected:", user.id);
-    return true;
+    $("telegramUsername").textContent = user.username ? "@" + user.username : "No username set";
+    $("telegramFirstName").textContent = user.first_name || "Not available";
+    $("welcomeName").textContent = (user.first_name || "Telegram user") + " · total balance";
 }
 
-// Retry Telegram connection if data is not ready immediately
-let telegramAttempts = 0;
+async function verifyTelegramWithServer(initData) {
+    if (!SUPABASE_PUBLISHABLE_KEY) {
+        throw new Error("Publishable key is missing.");
+    }
 
-function connectTelegram() {
-    if (loadTelegramProfile()) return;
+    const response = await fetch(SUPABASE_FUNCTION_URL, {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+            "apikey": SUPABASE_PUBLISHABLE_KEY
+        },
+        body: JSON.stringify({initData})
+    });
 
-    telegramAttempts++;
+    let result = {};
+    try {
+        result = await response.json();
+    } catch(e) {}
 
-    if (telegramAttempts < 20) {
-        setTimeout(connectTelegram, 500);
-    } else {
-        console.log("Telegram profile unavailable. Open using the Telegram bot.");
+    if (!response.ok || !result.success || !result.user || !result.user.id) {
+        throw new Error("Telegram verification failed. Reopen VELMORA from Telegram.");
+    }
+
+    return result.user;
+}
+
+async function connectTelegram() {
+    const tg = window.Telegram && window.Telegram.WebApp;
+
+    if (tg) {
+        try {
+            tg.ready();
+            tg.expand();
+        } catch(e) {}
+    }
+
+    let initData = getTelegramInitData();
+    let attempts = 0;
+
+    while (!initData && attempts < 20) {
+        await new Promise(resolve => setTimeout(resolve, 500));
+        initData = getTelegramInitData();
+        attempts++;
+    }
+
+    if (!initData) {
+        authMessage = "Open VELMORA using the Telegram bot.";
+        update();
+        return;
+    }
+
+    authMessage = "Verifying your Telegram account…";
+    update();
+
+    try {
+        const verifiedUser = await verifyTelegramWithServer(initData);
+
+        tgUser = verifiedUser;
+        loadUserData(tgUser);
+        loadTelegramProfile(tgUser);
+
+        authReady = true;
+        authMessage = "";
+        update();
+
+        console.log("VELMORA Telegram account verified.");
+
+    } catch(error) {
+        authReady = false;
+        authMessage = "Login verification failed. Reopen VELMORA from Telegram.";
+
+        console.error("VELMORA login error:", error.message);
+        update();
     }
 }
 
 connectTelegram();
 
-// MINING SYSTEM
+// MINING SYSTEM — still a local demo, not a secure server balance.
 function save() {
     try {
         localStorage.setItem(KEY, JSON.stringify(data));
@@ -253,6 +323,7 @@ function save() {
 }
 
 function coinClick() {
+    if (!authReady) return;
     if (data.start && !data.claimed) return;
 
     data.start = Date.now();
@@ -262,6 +333,7 @@ function coinClick() {
 }
 
 function claimRewards() {
+    if (!authReady) return;
     if (!data.start || data.claimed || Date.now() - data.start < duration) return;
 
     data.points += 12;
@@ -294,17 +366,19 @@ function update() {
 
     $("progress").style.opacity = left < duration ? 1 : 0;
 
-    $("status").textContent =
+    $("status").textContent = !authReady ? authMessage :
         done ? "Session complete!" :
         running ? "Mining active" :
         "Tap the coin to start mining";
 
-    $("hint").textContent =
+    $("hint").textContent = !authReady ?
+        "Secure Telegram sign-in is required to use mining." :
         done ? "Your rewards are ready to claim." :
         running ? "Your 12-hour session is running." :
         "12-hour mining session";
 
-    $("claim").disabled = !done;
+    $("coin").disabled = !authReady;
+    $("claim").disabled = !authReady || !done;
 }
 
 // ACTIVITY LINKS
@@ -337,11 +411,9 @@ function go(n) {
 
 function showPage(id, button) {
     document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
-
     $(id).classList.add("active");
 
     document.querySelectorAll("nav button").forEach(b => b.classList.remove("active"));
-
     button.classList.add("active");
 
     window.scrollTo(0,0);
@@ -350,6 +422,5 @@ function showPage(id, button) {
 update();
 setInterval(update,1000);
 </script>
-
 </body>
 </html>
