@@ -4,38 +4,51 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+
 <script>
-// Tell Telegram to show the app at once, without waiting for the SDK
-try{TelegramWebviewProxy.postEvent("web_app_ready","");TelegramWebviewProxy.postEvent("web_app_expand","")}catch(e){}
-// Load the Telegram SDK only after the page is on screen
-addEventListener("load",()=>{const t=document.createElement("script");t.src="https://telegram.org/js/telegram-web-app.js";t.onload=()=>{Telegram.WebApp.ready();Telegram.WebApp.expand()};document.head.appendChild(t)});
+try {
+    TelegramWebviewProxy.postEvent("web_app_ready","");
+    TelegramWebviewProxy.postEvent("web_app_expand","");
+} catch(e) {}
+
+addEventListener("load",()=>{
+    const t=document.createElement("script");
+    t.src="https://telegram.org/js/telegram-web-app.js";
+    t.onload=()=>{
+        Telegram.WebApp.ready();
+        Telegram.WebApp.expand();
+    };
+    document.head.appendChild(t);
+});
 </script>
+
 <title>VELMORA</title>
-<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
 
 <style>
 :root{--wine:#a8325c;--rose:#eaa0bd;--silver:#d9dce8;--muted:#a9a5b8;--line:#d9dce821}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
-body{margin:0;min-height:100vh;color:#f6f2f6;font-family:Manrope,Arial,sans-serif;background:#08070c}
-body:before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(circle at 0 8%,#6a2a8a40,transparent 42%),radial-gradient(circle at 100% 38%,#24429a3d,transparent 44%),radial-gradient(circle at 40% 100%,#8e244c45,transparent 48%)}
+body{margin:0;min-height:100vh;color:#f6f2f6;font-family:Manrope,Arial,sans-serif;background:#07060a}
+body:before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(circle at 50% 30%,#7a1f4238,transparent 38%),radial-gradient(circle at 0 0,#3b215c30,transparent 45%),radial-gradient(circle at 100% 100%,#5c163040,transparent 50%),linear-gradient(#0c0a11,#060508)}
 header{display:flex;align-items:center;justify-content:center;gap:12px;padding:calc(16px + env(safe-area-inset-top)) 12px 6px}
-.logo{width:44px;height:44px;object-fit:contain;filter:drop-shadow(0 0 10px #d28aa877)}
+.logo{width:44px;height:44px;object-fit:cover;border-radius:50%;filter:drop-shadow(0 0 10px #d28aa877)}
 h1{margin:0;font:400 25px Marcellus,Georgia,serif;letter-spacing:6px;background:linear-gradient(#fff,#9a9eb2);-webkit-background-clip:text;background-clip:text;color:transparent}
 main{max-width:460px;margin:auto;padding:8px 16px calc(112px + env(safe-area-inset-bottom))}
 .page{display:none}.page.active{display:block;animation:in .3s ease}
 @keyframes in{from{opacity:0;transform:translateY(8px)}}
 .glass{background:linear-gradient(145deg,#2a1a26cc,#121018cc);border:1px solid #d9dce826;border-radius:22px;backdrop-filter:blur(16px);box-shadow:inset 0 1px #ffffff14,0 14px 34px #0006}
-.wallet{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:16px 20px}
 .muted{font-size:12px;color:var(--muted);line-height:1.5}
 .balance{font:400 32px Marcellus,Georgia,serif;margin-top:2px}
 .speed{font-size:12px;font-weight:800;color:#f0a9c3;border:1px solid #eaa0bd44;border-radius:30px;padding:7px 12px;white-space:nowrap}
 .mine{text-align:center;padding:14px 0 6px}
 .stage{position:relative;width:260px;height:260px;margin:auto;display:grid;place-items:center}
 .wave{position:absolute;width:184px;height:184px;border-radius:50%;border:1px solid #c9567f;opacity:.12}
-.wave:nth-child(2){transform:scale(1.18);opacity:.07}.wave:nth-child(3){transform:scale(1.36);opacity:.04}
+.wave:nth-child(2){transform:scale(1.18);opacity:.07}
+.wave:nth-child(3){transform:scale(1.36);opacity:.04}
 .active .wave{animation:wave 3.6s ease-out infinite}
-.active .wave:nth-child(2){animation-delay:1.2s}.active .wave:nth-child(3){animation-delay:2.4s}
+.active .wave:nth-child(2){animation-delay:1.2s}
+.active .wave:nth-child(3){animation-delay:2.4s}
 @keyframes wave{from{transform:scale(1);opacity:.7}to{transform:scale(1.42);opacity:0}}
 svg{position:absolute;width:212px;height:212px;transform:rotate(-90deg)}
 circle{fill:none;stroke-width:3}
@@ -47,6 +60,7 @@ circle{fill:none;stroke-width:3}
 .status{font-weight:800;color:#f0a9c3;font-size:14px}
 .timer{font-size:38px;font-weight:600;letter-spacing:3px;font-variant-numeric:tabular-nums;margin:4px}
 .claim{margin-top:14px;width:100%;padding:16px;border:1px solid #ffc4da66;border-radius:16px;background:linear-gradient(110deg,#c23b6c,#6d294d);color:#fff;font:800 15px Manrope,Arial,sans-serif;cursor:pointer;box-shadow:0 8px 26px #a8325c66}
+.claim:disabled{opacity:.45;box-shadow:none;cursor:default}
 h2{font:400 19px Marcellus,Georgia,serif;margin:24px 2px 12px;color:var(--silver)}
 .cards{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 18px;scrollbar-width:none}
 .cards::-webkit-scrollbar{display:none}
@@ -59,34 +73,47 @@ h2{font:400 19px Marcellus,Georgia,serif;margin:24px 2px 12px;color:var(--silver
 .card button:active{transform:scale(.95)}
 .card button:disabled{opacity:.55;cursor:default;transform:none}
 .card small{margin-top:8px;font-size:10px;color:#cfc4d4;text-align:center}
-.panel{padding:22px 18px;text-align:center}.panel h2{margin:0 0 8px;font-size:23px}
+.panel{padding:22px 18px;text-align:center}
+.panel h2{margin:0 0 8px;font-size:23px}
 .row{display:flex;justify-content:space-between;gap:12px;text-align:left;padding:15px 2px;border-bottom:1px solid var(--line);font-size:13px}
-.row:last-child{border:0}.row span{color:var(--muted)}.row b{text-align:right;overflow-wrap:anywhere}
+.row:last-child{border:0}
+.row span{color:var(--muted)}
+.row b{text-align:right;overflow-wrap:anywhere}
 nav{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));max-width:440px;margin:auto;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:7px;border-radius:24px;background:#100d15f2;border:1px solid var(--line);backdrop-filter:blur(22px);box-shadow:0 12px 34px #000b;z-index:5}
 nav button{background:none;border:1px solid transparent;border-radius:17px;color:var(--muted);font:600 11px Manrope,Arial,sans-serif;padding:8px 0;cursor:pointer;transition:.2s}
 nav button span{display:block;font-size:20px;margin-bottom:3px}
 nav button.active{color:#ffdbe8;background:linear-gradient(145deg,#9b3259,#40203a);border-color:#eaa0bd55;box-shadow:0 0 18px #a8325c66}
 button:focus-visible{outline:2px solid var(--silver);outline-offset:3px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-body{background:#07060a}
-body:before{background:radial-gradient(circle at 50% 30%,#7a1f4238,transparent 38%),radial-gradient(circle at 0 0,#3b215c30,transparent 45%),radial-gradient(circle at 100% 100%,#5c163040,transparent 50%),linear-gradient(#0c0a11,#060508)}
-.logo{border-radius:50%;object-fit:cover}
-@media(max-height:800px){.stage{zoom:.82}.mine{padding-top:6px}.wallet{padding:10px 20px}.timer{font-size:30px}}
+@media(max-height:800px){.stage{zoom:.82}.mine{padding-top:6px}.timer{font-size:30px}}
 .chip{width:100%;display:flex;align-items:center;gap:12px;padding:11px 14px;color:#fff;font-family:Manrope,Arial,sans-serif;text-align:left;cursor:pointer}
 .chip img{width:42px;height:42px;border-radius:50%;object-fit:cover}
-.chip span{flex:1}.chip small,.stats small{display:block;font-size:10px;color:var(--muted)}
-.chip b{font-size:19px}.chip em{font-style:normal;font-size:24px;color:var(--rose)}
+.chip span{flex:1}
+.chip small{display:block;font-size:10px;color:var(--muted)}
+.chip b{font-size:19px}
+.chip em{font-style:normal;font-size:24px;color:var(--rose)}
 .orbit{position:relative;isolation:isolate}
 .orbit:before{content:"";position:absolute;z-index:-1;left:50%;top:144px;width:370px;height:370px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 8% 40%,#e8a45c 0 6px,transparent 8px),radial-gradient(circle at 88% 70%,#8066c4 0 9px,transparent 11px),radial-gradient(circle at 76% 14%,#d9dce8 0 3px,transparent 5px),repeating-radial-gradient(circle,transparent 0 34px,#d9dce80d 35px 36px)}
 .stats{display:grid;grid-template-columns:1fr 1fr;margin:12px 0;padding:12px 0;border-block:1px solid var(--line)}
 .stats div+div{border-left:1px solid var(--line)}
 .stats b{display:block;font-size:20px;margin-top:3px;font-variant-numeric:tabular-nums}
+.stats small{display:block;font-size:10px;color:var(--muted)}
 .stats .timer{font-size:20px;letter-spacing:1px;margin:3px 0 0}
 .orbit .speed{display:inline-block;margin-bottom:8px;background:#1b1119}
-.claim:disabled{opacity:.45;box-shadow:none;cursor:default}
 .dock{display:grid;grid-template-columns:repeat(3,1fr);margin-top:14px;padding:6px}
 .dock button{background:none;border:0;color:var(--silver);font:600 11px Manrope,Arial,sans-serif;padding:8px;cursor:pointer}
 .dock i{display:block;font-style:normal;font-size:22px;margin-bottom:4px}
+
+/* Referral panel */
+.referral-panel{text-align:left}
+.referral-panel h2{text-align:center}
+.referral-panel>p{text-align:center}
+.referral-box{margin:16px 0;padding:15px;border:1px solid #eaa0bd33;border-radius:16px;background:#ffffff08;display:flex;flex-direction:column;gap:10px}
+.referral-box small{font-size:11px;color:var(--muted)}
+.referral-box strong{font-size:21px;letter-spacing:1px;color:#ffdbe8;overflow-wrap:anywhere}
+.referral-link{font-size:12px;line-height:1.5;color:var(--silver);overflow-wrap:anywhere;user-select:text}
+.referral-box button{padding:11px;border-radius:12px;border:1px solid #eaa0bd66;background:linear-gradient(110deg,#9b3259,#40203a);color:#fff;font:800 12px Manrope,Arial,sans-serif;cursor:pointer}
+#referralMessage{min-height:18px}
 </style>
 </head>
 
@@ -100,18 +127,30 @@ body:before{background:radial-gradient(circle at 50% 30%,#7a1f4238,transparent 3
 <section id="mining" class="page active">
 <button class="glass chip" onclick="go(3)">
 <img src="logo.jpg" alt="">
-<span><small id="welcomeName">Telegram user · total balance</small><b id="balance">0.00 V</b></span><em>›</em>
+<span>
+<small id="welcomeName">Telegram user · total balance</small>
+<b id="balance">0.00 V</b>
+</span>
+<em>›</em>
 </button>
 
 <div class="mine orbit">
 <div class="stage" id="ring">
 <div class="wave"></div><div class="wave"></div><div class="wave"></div>
 <svg viewBox="0 0 212 212" aria-hidden="true">
-<defs><linearGradient id="g"><stop stop-color="#a8325c"/><stop offset=".5" stop-color="#f1d3df"/><stop offset="1" stop-color="#8066c4"/></linearGradient></defs>
+<defs>
+<linearGradient id="g">
+<stop stop-color="#a8325c"/>
+<stop offset=".5" stop-color="#f1d3df"/>
+<stop offset="1" stop-color="#8066c4"/>
+</linearGradient>
+</defs>
 <circle cx="106" cy="106" r="102" stroke="#ffffff14"/>
 <circle id="progress" cx="106" cy="106" r="102" stroke="url(#g)" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/>
 </svg>
-<button class="coin" id="coin" onclick="coinClick()" aria-label="Start 12-hour mining session" disabled><img src="logo.jpg" alt="VELMORA COIN"></button>
+<button class="coin" id="coin" onclick="coinClick()" aria-label="Start 12-hour mining session" disabled>
+<img src="logo.jpg" alt="VELMORA COIN">
+</button>
 </div>
 
 <div class="status" id="status">Tap the coin to start mining</div>
@@ -135,16 +174,49 @@ body:before{background:radial-gradient(circle at 50% 30%,#7a1f4238,transparent 3
 <div class="card" style="--a:#9a5a1f"><i>🎁</i><strong>Daily Reward</strong><p>Status: not available yet.</p><button disabled>Collect reward</button><small>Coming soon</small></div>
 <div class="card" style="--a:#1d668c"><i>📢</i><strong>Telegram Channel</strong><p>Join the official VELMORA channel for updates.</p><button onclick="openLink('telegram',this)">Join Channel</button><small>Placeholder link</small></div>
 <div class="card" style="--a:#46475a"><i>𝕏</i><strong>Follow on X</strong><p>Follow the official VELMORA account.</p><button onclick="openLink('x',this)">Follow</button><small>Placeholder link</small></div>
-<div class="card" style="--a:#94305f"><i>👥</i><strong>Invite Friends</strong><p>Every successful referral increases mining speed by 0.1 V/hour.</p><button onclick="showPage('referrals',document.querySelectorAll('nav button')[2])">View referrals</button><small>Referral system coming soon</small></div>
+<div class="card" style="--a:#94305f"><i>👥</i><strong>Invite Friends</strong><p>Every successful referral increases mining speed by 0.1 V/hour.</p><button onclick="showPage('referrals',document.querySelectorAll('nav button')[2])">View referrals</button><small>Referral system in progress</small></div>
 </div>
 </section>
 
 <section id="community" class="page">
-<div class="glass panel"><h2>Community</h2><p class="muted">Connect with the Velmora community.</p><div class="row">Community features coming soon.</div></div>
+<div class="glass panel">
+<h2>Community</h2>
+<p class="muted">Connect with the Velmora community.</p>
+<div class="row">Community features coming soon.</div>
+</div>
 </section>
 
 <section id="referrals" class="page">
-<div class="glass panel"><h2>Your referrals</h2><div class="balance">0</div><div class="muted">Successful referrals</div><div class="row">Each successful referral adds 0.1 V/hour to your base mining speed. Referral system coming soon.</div></div>
+<div class="glass panel referral-panel">
+<h2>Invite Friends</h2>
+<p class="muted">Share your personal VELMORA referral link with friends.</p>
+
+<div class="referral-box">
+<small>Your referral code</small>
+<strong id="referralCode">Loading…</strong>
+<button type="button" onclick="copyReferralCode()">Copy code</button>
+</div>
+
+<div class="referral-box">
+<small>Your personal referral link</small>
+<div class="referral-link" id="referralLink">Loading…</div>
+<button type="button" onclick="copyReferralLink()">Copy referral link</button>
+<button type="button" onclick="shareReferralLink()">Share with friends</button>
+</div>
+
+<p class="muted" id="referralMessage">Your referral details will appear after Telegram login.</p>
+
+<div class="row">
+<span>Referral reward</span>
+<b>+0.1 V/hour</b>
+</div>
+<div class="row">
+<span>Inactive period</span>
+<b>48 hours</b>
+</div>
+
+<p class="muted">Referral qualification, active-referral counts and bonus activation will be connected in the next backend phase.</p>
+</div>
 </section>
 
 <section id="profile" class="page">
@@ -155,7 +227,7 @@ body:before{background:radial-gradient(circle at 50% 30%,#7a1f4238,transparent 3
 <div class="row"><span>First name</span><b id="telegramFirstName">Not connected</b></div>
 <div class="row"><span>Total points</span><b id="profileBalance">0.00 V</b></div>
 <div class="row"><span>Mining speed</span><b>1 V/hour</b></div>
-<div class="row"><span>Invite code</span><b>Coming soon</b></div>
+<div class="row"><span>Referral code</span><b id="profileReferralCode">Loading…</b></div>
 </div>
 </section>
 </main>
@@ -168,8 +240,6 @@ body:before{background:radial-gradient(circle at 50% 30%,#7a1f4238,transparent 3
 </nav>
 
 <script>
-// VELMORA: every mining operation is verified and processed by Supabase.
-// The Publishable Key is public by design. Never place a Secret key or BotFather token here.
 const SUPABASE_FUNCTION_URL = "https://xbisgjjybwrmeommzpre.supabase.co/functions/v1/telegram-auth";
 const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_iStKwJJ25QnVjJHFvwpieg_jchjL7OR";
 
@@ -184,17 +254,20 @@ let actionMessage = "";
 let isBusy = false;
 let stateRefreshInProgress = false;
 
-// This state is only a display cache. The server is always authoritative.
 let miningState = {
     running: false,
     claim_ready: false,
     remaining_seconds: DURATION_SECONDS,
     balance: 0
 };
+
 let remainingAtSync = DURATION_SECONDS;
 let syncMonotonicTime = 0;
 
-// Keep the existing URL fallback approach because the Telegram SDK may not load on some phones.
+let currentReferralCode = "";
+let currentReferralLink = "";
+
+// Preserve URL fallback for phones where the Telegram SDK does not load.
 function userFromUrl() {
     try {
         const launch = new URLSearchParams(location.hash.slice(1)).get("tgWebAppData");
@@ -219,6 +292,92 @@ function getTelegramInitData() {
     }
 }
 
+// Referral code matches the database trigger:
+// lowercase Telegram username, or user_<telegram_id> if no username exists.
+function getReferralCode(user) {
+    return user.username
+        ? user.username.replace(/^@/, "").toLowerCase()
+        : "user_" + user.id;
+}
+
+function getReferralLink(code) {
+    // Main Mini App deep link. The bot must have its Main Mini App configured.
+    return "https://t.me/VelmoraTapBot?startapp=" + encodeURIComponent(code);
+}
+
+function loadReferralDetails(user) {
+    currentReferralCode = getReferralCode(user);
+    currentReferralLink = getReferralLink(currentReferralCode);
+
+    $("referralCode").textContent = user.username
+        ? "@" + currentReferralCode
+        : currentReferralCode;
+
+    $("referralLink").textContent = currentReferralLink;
+
+    $("profileReferralCode").textContent = user.username
+        ? "@" + currentReferralCode
+        : currentReferralCode;
+
+    $("referralMessage").textContent = user.username
+        ? "Your Telegram username is your referral code."
+        : "You do not have a Telegram username. A user ID-based referral code is being used.";
+}
+
+async function copyText(text, successMessage) {
+    try {
+        if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(text);
+        } else {
+            const field = document.createElement("textarea");
+            field.value = text;
+            field.style.position = "fixed";
+            field.style.opacity = "0";
+            document.body.appendChild(field);
+            field.select();
+
+            const copied = document.execCommand("copy");
+            field.remove();
+
+            if (!copied) throw new Error("Copy not available");
+        }
+
+        $("referralMessage").textContent = successMessage;
+    } catch(error) {
+        $("referralMessage").textContent =
+            "Copy failed. Please select and copy the link manually.";
+        console.error("Referral copy error:", error);
+    }
+}
+
+function copyReferralCode() {
+    if (!currentReferralCode) return;
+    copyText(currentReferralCode, "Referral code copied.");
+}
+
+function copyReferralLink() {
+    if (!currentReferralLink) return;
+    copyText(currentReferralLink, "Referral link copied. Share it with your friends.");
+}
+
+function shareReferralLink() {
+    if (!currentReferralLink) return;
+
+    const text = "Join me on VELMORA! Open the app using my referral link.";
+
+    const shareUrl = "https://t.me/share/url?url=" +
+        encodeURIComponent(currentReferralLink) +
+        "&text=" + encodeURIComponent(text);
+
+    const tg = window.Telegram && window.Telegram.WebApp;
+
+    if (tg && typeof tg.openTelegramLink === "function") {
+        tg.openTelegramLink(shareUrl);
+    } else {
+        window.open(shareUrl, "_blank", "noopener");
+    }
+}
+
 function loadTelegramProfile(user) {
     const tg = window.Telegram && window.Telegram.WebApp;
 
@@ -233,6 +392,8 @@ function loadTelegramProfile(user) {
     $("telegramUsername").textContent = user.username ? "@" + user.username : "No username set";
     $("telegramFirstName").textContent = user.first_name || "Not available";
     $("welcomeName").textContent = (user.first_name || "Telegram user") + " · total balance";
+
+    loadReferralDetails(user);
 }
 
 // Send the original Telegram initData on EVERY request.
@@ -256,6 +417,7 @@ async function backendRequest(action) {
     });
 
     let result = {};
+
     try {
         result = await response.json();
     } catch(e) {}
@@ -285,11 +447,13 @@ function applyMiningState(serverState) {
     }
 
     const balance = Number(serverState.balance);
+
     if (!Number.isFinite(balance) || balance < 0) {
         throw new Error("Server returned an invalid balance.");
     }
 
     miningStateLoaded = true;
+
     miningState = {
         running: serverState.running === true,
         claim_ready: serverState.claim_ready === true,
@@ -301,8 +465,8 @@ function applyMiningState(serverState) {
     remainingAtSync = miningState.running
         ? Math.max(0, Math.min(DURATION_SECONDS, miningState.remaining_seconds))
         : DURATION_SECONDS;
-    syncMonotonicTime = performance.now();
 
+    syncMonotonicTime = performance.now();
     update();
 }
 
@@ -310,6 +474,7 @@ async function refreshMiningState() {
     if (!authReady || stateRefreshInProgress) return;
 
     stateRefreshInProgress = true;
+
     try {
         const result = await backendRequest("state");
         applyMiningState(result.mining);
@@ -349,12 +514,13 @@ async function connectTelegram() {
     update();
 
     try {
-        // The backend defaults to action "auth" but we send it explicitly.
         const result = await backendRequest("auth");
+
         tgUser = result.user;
         loadTelegramProfile(tgUser);
         authReady = true;
         authMessage = "";
+
         try {
             await refreshMiningState();
             console.log("VELMORA Telegram account verified; server mining state loaded.");
@@ -362,6 +528,7 @@ async function connectTelegram() {
             actionMessage = "Telegram verified, but mining status could not load. Please retry.";
             console.error("VELMORA mining state load error:", stateError);
         }
+
         update();
     } catch(error) {
         authReady = false;
@@ -371,7 +538,7 @@ async function connectTelegram() {
     }
 }
 
-// SERVER-SIDE MINING: the browser never writes balance or session timestamps.
+// SERVER-SIDE MINING
 async function coinClick() {
     if (!authReady || !miningStateLoaded || isBusy || miningState.running) return;
 
@@ -381,6 +548,7 @@ async function coinClick() {
 
     try {
         const result = await backendRequest("start");
+
         if (!result.mining || result.mining.success !== true) {
             throw new Error(result.mining?.error || "Could not start mining.");
         }
@@ -397,7 +565,8 @@ async function coinClick() {
 }
 
 async function claimRewards() {
-    if (!authReady || !miningStateLoaded || isBusy || !miningState.running || currentRemainingSeconds() > 0) return;
+    if (!authReady || !miningStateLoaded || isBusy ||
+        !miningState.running || currentRemainingSeconds() > 0) return;
 
     isBusy = true;
     actionMessage = "Claiming your reward securely…";
@@ -405,16 +574,20 @@ async function claimRewards() {
 
     try {
         const result = await backendRequest("claim");
+
         if (!result.mining || result.mining.success !== true) {
             const reason = result.mining?.error;
+
             if (reason === "too_early") {
                 await refreshMiningState();
                 throw new Error("Your 12-hour session is not complete yet.");
             }
+
             if (reason === "no_active_session" || reason === "already_claimed") {
                 await refreshMiningState();
                 throw new Error("This session has already been claimed or is no longer active.");
             }
+
             throw new Error(reason || "Reward claim failed.");
         }
 
@@ -444,9 +617,11 @@ function update() {
         : "0.0000";
 
     $("session").textContent = mined + " V";
+
     const displayedBalance = miningStateLoaded
         ? miningState.balance.toFixed(2) + " V"
         : "Loading…";
+
     $("balance").textContent = $("profileBalance").textContent = displayedBalance;
 
     $("timer").textContent = [h,m,s]
@@ -454,11 +629,14 @@ function update() {
         .join(":");
 
     $("ring").classList.toggle("active", running);
+
     $("progress").style.strokeDashoffset =
         100 - (DURATION_SECONDS - left) / DURATION_SECONDS * 100;
+
     $("progress").style.opacity = running ? 1 : 0;
 
     let statusText;
+
     if (!authReady) {
         statusText = authMessage;
     } else if (isBusy) {
@@ -487,7 +665,7 @@ function update() {
     $("claim").disabled = !authReady || !miningStateLoaded || isBusy || !done;
 }
 
-// Keep the existing activity links and cards.
+// Activity links
 const LINKS = {telegram:"",x:""};
 
 function openLink(name, button) {
@@ -518,11 +696,12 @@ function go(n) {
 function showPage(id, button) {
     document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
     $(id).classList.add("active");
+
     document.querySelectorAll("nav button").forEach(b => b.classList.remove("active"));
     button.classList.add("active");
+
     window.scrollTo(0,0);
 
-    // Refresh from the server when returning to the mining tab.
     if (id === "mining" && authReady) {
         refreshMiningState().catch(error => {
             actionMessage = error.message || "Could not refresh mining status.";
@@ -531,7 +710,7 @@ function showPage(id, button) {
     }
 }
 
-// Refresh the authoritative timer after app resume and periodically.
+// Refresh timer after app resume and periodically
 document.addEventListener("visibilitychange", () => {
     if (!document.hidden && authReady) {
         refreshMiningState().catch(error => {
