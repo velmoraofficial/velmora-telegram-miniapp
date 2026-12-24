@@ -3,7 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<script async onload="Telegram.WebApp.ready();Telegram.WebApp.expand()" src="https://telegram.org/js/telegram-web-app.js"></script>
+<script>
+// Tell Telegram to show the app at once, without waiting for the SDK
+try{TelegramWebviewProxy.postEvent("web_app_ready","");TelegramWebviewProxy.postEvent("web_app_expand","")}catch(e){}
+// Load the Telegram SDK only after the page is on screen
+addEventListener("load",()=>{const t=document.createElement("script");t.src="https://telegram.org/js/telegram-web-app.js";t.onload=()=>{Telegram.WebApp.ready();Telegram.WebApp.expand()};document.head.appendChild(t)});
+</script>
 <title>VELMORA</title>
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 
@@ -86,14 +91,14 @@ body:before{background:radial-gradient(circle at 50% 30%,#7a1f4238,transparent 3
 
 <body>
 <header>
-<img class="logo" src="Futuristic Metallic V Emblem.png" alt="">
+<img class="logo" src="logo.jpg" alt="">
 <h1>VELMORA</h1>
 </header>
 
 <main>
 <section id="mining" class="page active">
 <button class="glass chip" onclick="go(3)">
-<img src="Futuristic Metallic V Emblem.png" alt="">
+<img src="logo.jpg" alt="">
 <span><small id="welcomeName">Telegram user · total balance</small><b id="balance">0.00 V</b></span><em>›</em>
 </button>
 
@@ -105,7 +110,7 @@ body:before{background:radial-gradient(circle at 50% 30%,#7a1f4238,transparent 3
 <circle cx="106" cy="106" r="102" stroke="#ffffff14"/>
 <circle id="progress" cx="106" cy="106" r="102" stroke="url(#g)" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/>
 </svg>
-<button class="coin" id="coin" onclick="coinClick()" aria-label="Start 12-hour mining session" disabled><img src="Futuristic Metallic V Emblem.png" alt="VELMORA COIN"></button>
+<button class="coin" id="coin" onclick="coinClick()" aria-label="Start 12-hour mining session" disabled><img src="logo.jpg" alt="VELMORA COIN"></button>
 </div>
 
 <div class="status" id="status">Tap the coin to start mining</div>
