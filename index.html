@@ -631,5 +631,57 @@ setInterval(()=>{if(authReady&&!document.hidden&&$("referrals").classList.contai
 update();
 connectTelegram();
 </script>
+ <script>
+/* TASK CENTER */
+(function(){
+ const card=[...document.querySelectorAll("#rewards .reward-card")]
+  .find(c=>c.querySelector("h3")?.textContent.includes("Task Center"));
+ if(!card)return;
+
+ card.innerHTML=`
+  <div class="reward-head"><h3>📋 Task Center</h3><span class="reward-pill" id="taskStatus">Pending</span></div>
+  <p>Join the official VELMORA Telegram channel, then return and tap Verify.</p>
+  <div class="row"><span>Join Telegram Channel</span><b>5 V</b></div>
+  <button class="action-btn" id="taskJoinBtn" style="width:100%;margin-top:12px">Join Channel</button>
+  <button class="claim" id="taskVerifyBtn">Verify &amp; claim 5 V</button>
+  <div class="reward-message" id="taskMessage"></div>`;
+
+ const verifyBtn=$("taskVerifyBtn"),message=$("taskMessage");
+
+ function markCompleted(text){
+  $("taskStatus").textContent="Completed";
+  verifyBtn.textContent="Completed ✓";
+  verifyBtn.disabled=true;
+  message.textContent=text;
+ }
+
+ $("taskJoinBtn").onclick=()=>openExternal("https://t.me/velmoraofficialpublicchannel");
+
+ verifyBtn.onclick=async()=>{
+  if(!authReady){message.textContent="Please wait, Telegram login is not ready yet.";return}
+  verifyBtn.disabled=true;
+  message.textContent="Checking your membership…";
+  try{
+   const result=await backendRequest("task_verify");
+   const task=result.task;
+   if(task?.success===true){
+    markCompleted("5 V added to your balance!");
+    await Promise.allSettled([refreshMiningState(),loadRewardHistory()]);
+    return;
+   }
+   if(task?.error==="already_completed"){
+    markCompleted("You have already claimed this reward.");
+    return;
+   }
+   message.textContent=task?.error==="not_joined"
+    ?"Please join the channel first, then tap Verify."
+    :"Verification failed. Please try again later.";
+  }catch(e){
+   message.textContent=e.message||"Verification failed.";
+  }
+  verifyBtn.disabled=false;
+ };
+})();
+</script>
 </body>
 </html>
