@@ -4,27 +4,23 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-
-<script>
-try {
-    TelegramWebviewProxy.postEvent("web_app_ready","");
-    TelegramWebviewProxy.postEvent("web_app_expand","");
-} catch(e) {}
-
-addEventListener("load",()=>{
-    const t=document.createElement("script");
-    t.src="https://telegram.org/js/telegram-web-app.js";
-    t.onload=()=>{
-        Telegram.WebApp.ready();
-        Telegram.WebApp.expand();
-    };
-    document.head.appendChild(t);
-});
-</script>
-
 <title>VELMORA</title>
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
-
+<script>
+try {
+ TelegramWebviewProxy.postEvent("web_app_ready","");
+ TelegramWebviewProxy.postEvent("web_app_expand","");
+} catch(e) {}
+addEventListener("load",()=>{
+ const t=document.createElement("script");
+ t.src="https://telegram.org/js/telegram-web-app.js";
+ t.onload=()=>{
+  Telegram.WebApp.ready();
+  Telegram.WebApp.expand();
+ };
+ document.head.appendChild(t);
+});
+</script>
 <style>
 :root{--wine:#a8325c;--rose:#eaa0bd;--silver:#d9dce8;--muted:#a9a5b8;--line:#d9dce821}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -39,22 +35,18 @@ main{max-width:460px;margin:auto;padding:8px 16px calc(112px + env(safe-area-ins
 @keyframes in{from{opacity:0;transform:translateY(8px)}}
 .glass{background:linear-gradient(145deg,#2a1a26cc,#121018cc);border:1px solid #d9dce826;border-radius:22px;backdrop-filter:blur(16px);box-shadow:inset 0 1px #ffffff14,0 14px 34px #0006}
 .muted{font-size:12px;color:var(--muted);line-height:1.5}
-.balance{font:400 32px Marcellus,Georgia,serif;margin-top:2px}
+.balance{font:400 32px Marcellus,Georgia,serif}
 .speed{font-size:12px;font-weight:800;color:#f0a9c3;border:1px solid #eaa0bd44;border-radius:30px;padding:7px 12px;white-space:nowrap}
 .mine{text-align:center;padding:14px 0 6px}
 .stage{position:relative;width:260px;height:260px;margin:auto;display:grid;place-items:center}
 .wave{position:absolute;width:184px;height:184px;border-radius:50%;border:1px solid #c9567f;opacity:.12}
-.wave:nth-child(2){transform:scale(1.18);opacity:.07}
-.wave:nth-child(3){transform:scale(1.36);opacity:.04}
-.active .wave{animation:wave 3.6s ease-out infinite}
-.active .wave:nth-child(2){animation-delay:1.2s}
-.active .wave:nth-child(3){animation-delay:2.4s}
+.wave:nth-child(2){transform:scale(1.18);opacity:.07}.wave:nth-child(3){transform:scale(1.36);opacity:.04}
+.active .wave{animation:wave 3.6s ease-out infinite}.active .wave:nth-child(2){animation-delay:1.2s}.active .wave:nth-child(3){animation-delay:2.4s}
 @keyframes wave{from{transform:scale(1);opacity:.7}to{transform:scale(1.42);opacity:0}}
 svg{position:absolute;width:212px;height:212px;transform:rotate(-90deg)}
 circle{fill:none;stroke-width:3}
 .coin{position:relative;width:184px;height:184px;border-radius:50%;cursor:pointer;padding:0;display:grid;place-items:center;color:inherit;border:4px solid #d9dce8;background:#050507;box-shadow:0 0 0 4px #7d2445,0 0 38px #b0305f80,0 0 80px #7a1f4255;transition:transform .15s;overflow:hidden}
-.coin:active{transform:scale(.95)}
-.coin:disabled{cursor:default;opacity:.7}
+.coin:active{transform:scale(.95)}.coin:disabled{cursor:default;opacity:.7}
 .coin img{width:100%;height:100%;object-fit:cover;border-radius:50%;transform:scale(1.07)}
 .coin:after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:inset 0 0 14px 4px #000a;pointer-events:none}
 .status{font-weight:800;color:#f0a9c3;font-size:14px}
@@ -65,52 +57,31 @@ h2{font:400 19px Marcellus,Georgia,serif;margin:24px 2px 12px;color:var(--silver
 .cards{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 18px;scrollbar-width:none}
 .cards::-webkit-scrollbar{display:none}
 .card{flex:0 0 72%;max-width:250px;scroll-snap-align:start;display:flex;flex-direction:column;padding:18px;border-radius:22px;border:1px solid #ffffff2b;background:linear-gradient(150deg,var(--a),#15101d 85%);box-shadow:inset 0 1px #fff3,0 10px 16px #0007}
-.card i{width:52px;height:52px;display:grid;place-items:center;border-radius:16px;background:#ffffff18;border:1px solid #ffffff30;box-shadow:0 0 18px var(--a);font-style:normal;font-size:27px;animation:float 3.5s ease-in-out infinite}
-@keyframes float{50%{transform:translateY(-4px)}}
-.card strong{font-size:15px;margin:14px 0 6px}
-.card p{flex:1;margin:0 0 14px;font-size:12px;line-height:1.5;color:#e8dfea}
-.card button{padding:11px;border-radius:12px;border:1px solid #ffffff55;background:#ffffff1f;color:#fff;font:800 13px Manrope,Arial,sans-serif;cursor:pointer;transition:transform .15s}
-.card button:active{transform:scale(.95)}
-.card button:disabled{opacity:.55;cursor:default;transform:none}
+.card i{width:52px;height:52px;display:grid;place-items:center;border-radius:16px;background:#ffffff18;border:1px solid #ffffff30;box-shadow:0 0 18px var(--a);font-style:normal;font-size:27px}
+.card strong{font-size:15px;margin:14px 0 6px}.card p{flex:1;margin:0 0 14px;font-size:12px;line-height:1.5;color:#e8dfea}
+.card button,.action-btn{padding:11px;border-radius:12px;border:1px solid #ffffff55;background:#ffffff1f;color:#fff;font:800 13px Manrope,Arial,sans-serif;cursor:pointer}
+.card button:disabled,.action-btn:disabled{opacity:.5;cursor:default}
 .card small{margin-top:8px;font-size:10px;color:#cfc4d4;text-align:center}
-.panel{padding:22px 18px;text-align:center}
-.panel h2{margin:0 0 8px;font-size:23px}
+.panel{padding:22px 18px;text-align:center}.panel h2{margin:0 0 8px;font-size:23px}
 .row{display:flex;justify-content:space-between;gap:12px;text-align:left;padding:15px 2px;border-bottom:1px solid var(--line);font-size:13px}
-.row:last-child{border:0}
-.row span{color:var(--muted)}
-.row b{text-align:right;overflow-wrap:anywhere}
-nav{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));max-width:440px;margin:auto;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:7px;border-radius:24px;background:#100d15f2;border:1px solid var(--line);backdrop-filter:blur(22px);box-shadow:0 12px 34px #000b;z-index:5}
-nav button{background:none;border:1px solid transparent;border-radius:17px;color:var(--muted);font:600 11px Manrope,Arial,sans-serif;padding:8px 0;cursor:pointer;transition:.2s}
-nav button span{display:block;font-size:20px;margin-bottom:3px}
+.row:last-child{border:0}.row span{color:var(--muted)}.row b{text-align:right;overflow-wrap:anywhere}
+nav{position:fixed;left:7px;right:7px;bottom:calc(10px + env(safe-area-inset-bottom));max-width:460px;margin:auto;display:grid;grid-template-columns:repeat(5,1fr);gap:3px;padding:6px;border-radius:22px;background:#100d15f2;border:1px solid var(--line);backdrop-filter:blur(22px);box-shadow:0 12px 34px #000b;z-index:5}
+nav button{background:none;border:1px solid transparent;border-radius:15px;color:var(--muted);font:600 10px Manrope,Arial,sans-serif;padding:7px 0;cursor:pointer}
+nav button span{display:block;font-size:19px;margin-bottom:3px}
 nav button.active{color:#ffdbe8;background:linear-gradient(145deg,#9b3259,#40203a);border-color:#eaa0bd55;box-shadow:0 0 18px #a8325c66}
 button:focus-visible{outline:2px solid var(--silver);outline-offset:3px}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-@media(max-height:800px){.stage{zoom:.82}.mine{padding-top:6px}.timer{font-size:30px}}
 .chip{width:100%;display:flex;align-items:center;gap:12px;padding:11px 14px;color:#fff;font-family:Manrope,Arial,sans-serif;text-align:left;cursor:pointer}
-.chip img{width:42px;height:42px;border-radius:50%;object-fit:cover}
-.chip span{flex:1}
-.chip small{display:block;font-size:10px;color:var(--muted)}
-.chip b{font-size:19px}
-.chip em{font-style:normal;font-size:24px;color:var(--rose)}
+.chip img{width:42px;height:42px;border-radius:50%;object-fit:cover}.chip span{flex:1}.chip small{display:block;font-size:10px;color:var(--muted)}.chip b{font-size:19px}.chip em{font-style:normal;font-size:24px;color:var(--rose)}
 .orbit{position:relative;isolation:isolate}
 .orbit:before{content:"";position:absolute;z-index:-1;left:50%;top:144px;width:370px;height:370px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 8% 40%,#e8a45c 0 6px,transparent 8px),radial-gradient(circle at 88% 70%,#8066c4 0 9px,transparent 11px),radial-gradient(circle at 76% 14%,#d9dce8 0 3px,transparent 5px),repeating-radial-gradient(circle,transparent 0 34px,#d9dce80d 35px 36px)}
 .stats{display:grid;grid-template-columns:1fr 1fr;margin:12px 0;padding:12px 0;border-block:1px solid var(--line)}
-.stats div+div{border-left:1px solid var(--line)}
-.stats b{display:block;font-size:20px;margin-top:3px;font-variant-numeric:tabular-nums}
-.stats small{display:block;font-size:10px;color:var(--muted)}
-.stats .timer{font-size:20px;letter-spacing:1px;margin:3px 0 0}
+.stats div+div{border-left:1px solid var(--line)}.stats b{display:block;font-size:20px;margin-top:3px;font-variant-numeric:tabular-nums}.stats small{display:block;font-size:10px;color:var(--muted)}.stats .timer{font-size:20px;letter-spacing:1px;margin:3px 0 0}
 .orbit .speed{display:inline-block;margin-bottom:8px;background:#1b1119}
 .dock{display:grid;grid-template-columns:repeat(3,1fr);margin-top:14px;padding:6px}
-.dock button{background:none;border:0;color:var(--silver);font:600 11px Manrope,Arial,sans-serif;padding:8px;cursor:pointer}
-.dock i{display:block;font-style:normal;font-size:22px;margin-bottom:4px}
-
-/* Referral dashboard */
-.referral-panel{text-align:left}
-.referral-panel h2{text-align:center}
-.referral-panel>p{text-align:center}
+.dock button{background:none;border:0;color:var(--silver);font:600 11px Manrope,Arial,sans-serif;padding:8px;cursor:pointer}.dock i{display:block;font-style:normal;font-size:22px;margin-bottom:4px}
+.referral-panel{text-align:left}.referral-panel h2{text-align:center}.referral-panel>p{text-align:center}
 .referral-box{margin:16px 0;padding:15px;border:1px solid #eaa0bd33;border-radius:16px;background:#ffffff08;display:flex;flex-direction:column;gap:10px}
-.referral-box small{font-size:11px;color:var(--muted)}
-.referral-box strong{font-size:21px;letter-spacing:1px;color:#ffdbe8;overflow-wrap:anywhere}
+.referral-box small{font-size:11px;color:var(--muted)}.referral-box strong{font-size:21px;letter-spacing:1px;color:#ffdbe8;overflow-wrap:anywhere}
 .referral-link{font-size:12px;line-height:1.5;color:var(--silver);overflow-wrap:anywhere;user-select:text}
 .referral-box button{padding:11px;border-radius:12px;border:1px solid #eaa0bd66;background:linear-gradient(110deg,#9b3259,#40203a);color:#fff;font:800 12px Manrope,Arial,sans-serif;cursor:pointer}
 .referral-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0;text-align:center}
@@ -118,8 +89,7 @@ button:focus-visible{outline:2px solid var(--silver);outline-offset:3px}
 .referral-stat strong{display:block;font:400 25px Marcellus,Georgia,serif;color:#ffdbe8;overflow-wrap:anywhere}
 .referral-stat small{display:block;margin-top:5px;font-size:10px;color:var(--muted)}
 .referral-total{padding:15px;margin:10px 0;border:1px solid #eaa0bd30;border-radius:16px;background:#ffffff08;text-align:center}
-.referral-total small{display:block;font-size:11px;color:var(--muted)}
-.referral-total strong{display:block;margin-top:6px;font:400 25px Marcellus,Georgia,serif;color:#eaa0bd}
+.referral-total small{display:block;font-size:11px;color:var(--muted)}.referral-total strong{display:block;margin-top:6px;font:400 25px Marcellus,Georgia,serif;color:#eaa0bd}
 .referral-friend{padding:14px;margin:10px 0;border:1px solid #ffffff20;border-radius:15px;background:#ffffff08;text-align:left}
 .referral-friend-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .referral-friend-name{font-size:14px;font-weight:800;color:#ffdbe8;overflow-wrap:anywhere}
@@ -130,23 +100,43 @@ button:focus-visible{outline:2px solid var(--silver);outline-offset:3px}
 .referral-friend-details small{display:block;font-size:9px;color:var(--muted)}
 .referral-friend-details strong{display:block;margin-top:4px;font-size:12px;color:#f6f2f6;overflow-wrap:anywhere}
 .referral-empty{padding:18px 10px;text-align:center;color:var(--muted);font-size:12px}
+
+/* Rewards Center */
+.reward-hero{padding:20px;border:1px solid #eaa0bd38;border-radius:22px;background:radial-gradient(circle at 90% 0,#a8325c55,transparent 50%),linear-gradient(145deg,#392039,#15101d);text-align:center}
+.reward-hero .big{font:400 36px Marcellus,Georgia,serif;color:#ffdbe8;margin:8px 0}
+.reward-hero p{font-size:12px;color:var(--muted);margin:5px 0}
+.reward-card{padding:17px;margin:12px 0;border:1px solid #eaa0bd30;border-radius:18px;background:linear-gradient(145deg,#2b1b2c,#15101b)}
+.reward-card h3{font:400 19px Marcellus,Georgia,serif;margin:0 0 8px;color:#f5dce7}
+.reward-card p{font-size:12px;line-height:1.55;color:var(--muted)}
+.reward-card .claim{margin-top:10px}
+.reward-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.reward-pill{font-size:10px;border:1px solid #eaa0bd55;border-radius:30px;padding:5px 9px;color:#ffdbe8;white-space:nowrap}
+.progress-track{height:9px;border-radius:20px;background:#ffffff16;overflow:hidden;margin:12px 0}
+.progress-fill{height:100%;width:0;background:linear-gradient(90deg,#a8325c,#eaa0bd,#b69ce8);border-radius:20px;transition:width .3s}
+.milestones{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:14px 0}
+.milestone{padding:10px 3px;text-align:center;border:1px solid #ffffff1b;border-radius:12px;background:#ffffff08}
+.milestone b{display:block;font-size:12px;color:#ffdbe8}
+.milestone small{display:block;font-size:9px;color:var(--muted);margin-top:4px}
+.milestone.done{background:#a8325c30;border-color:#eaa0bd88}
+.reward-message{font-size:12px;color:#eaa0bd;line-height:1.5;margin-top:10px;overflow-wrap:anywhere}
+.history-item{padding:13px 2px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:10px;text-align:left}
+.history-item:last-child{border:0}
+.history-item b{display:block;font-size:12px}.history-item small{display:block;color:var(--muted);font-size:10px;margin-top:4px}
+.history-amount{font-weight:800;color:#eaa0bd;white-space:nowrap}
+.placeholder{padding:20px;text-align:center;color:var(--muted);font-size:12px;line-height:1.6}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(max-height:800px){.stage{zoom:.82}.mine{padding-top:6px}.timer{font-size:30px}}
 </style>
 </head>
-
 <body>
-<header>
-<img class="logo" src="logo.jpg" alt="">
-<h1>VELMORA</h1>
-</header>
-
+<header><img class="logo" src="logo.jpg" alt=""><h1>VELMORA</h1></header>
 <main>
-<section id="mining" class="page active">
-<button class="glass chip" onclick="go(3)">
-<img src="logo.jpg" alt="">
-<span><small id="welcomeName">Telegram user · total balance</small><b id="balance">0.00 V</b></span>
-<em>›</em>
-</button>
 
+<section id="mining" class="page active">
+<button class="glass chip" onclick="go(4)">
+<img src="logo.jpg" alt="">
+<span><small id="welcomeName">Telegram user · total balance</small><b id="balance">0.00 V</b></span><em>›</em>
+</button>
 <div class="mine orbit">
 <div class="stage" id="ring">
 <div class="wave"></div><div class="wave"></div><div class="wave"></div>
@@ -157,7 +147,6 @@ button:focus-visible{outline:2px solid var(--silver);outline-offset:3px}
 </svg>
 <button class="coin" id="coin" onclick="coinClick()" aria-label="Start 12-hour mining session" disabled><img src="logo.jpg" alt="VELMORA COIN"></button>
 </div>
-
 <div class="status" id="status">Tap the coin to start mining</div>
 <div class="stats">
 <div><small>Mined this session</small><b id="session">0.0000 V</b></div>
@@ -168,31 +157,29 @@ button:focus-visible{outline:2px solid var(--silver);outline-offset:3px}
 <div class="muted" id="sessionReward"></div>
 <button class="claim" id="claim" onclick="claimRewards()" disabled>Claim rewards</button>
 </div>
-
 <div class="glass dock">
-<button onclick="document.querySelector('.cards').scrollIntoView({behavior:'smooth',block:'center'})"><i>🎁</i>Tasks</button>
+<button onclick="go(3)"><i>🎁</i>Rewards</button>
 <button onclick="go(2)"><i>🚀</i>Boost</button>
 <button onclick="go(1)"><i>🤝</i>Team</button>
 </div>
-
 <h2>Daily activities</h2>
 <div class="cards">
-<div class="card" style="--a:#9a5a1f"><i>🎁</i><strong>Daily Reward</strong><p>Status: not available yet.</p><button disabled>Collect reward</button><small>Coming soon</small></div>
-<div class="card" style="--a:#1d668c"><i>📢</i><strong>Telegram Channel</strong><p>Join the official VELMORA channel for updates.</p><button onclick="openLink('telegram',this)">Join Channel</button><small>Placeholder link</small></div>
-<div class="card" style="--a:#46475a"><i>𝕏</i><strong>Follow on X</strong><p>Follow the official VELMORA account.</p><button onclick="openLink('x',this)">Follow</button><small>Placeholder link</small></div>
-<div class="card" style="--a:#94305f"><i>👥</i><strong>Invite Friends</strong><p>Every qualified active referral increases mining speed by 0.1 V/hour.</p><button onclick="showPage('referrals',document.querySelectorAll('nav button')[2])">View referrals</button><small>Referral system in progress</small></div>
+<div class="card" style="--a:#9a5a1f"><i>🎁</i><strong>Daily Check-in</strong><p>Claim your daily 2 V reward and build your streak.</p><button onclick="go(3)">Open Rewards</button><small>Daily reward center</small></div>
+<div class="card" style="--a:#1d668c"><i>📢</i><strong>Telegram Channel</strong><p>Join the official VELMORA channel for updates.</p><button onclick="openExternal('https://t.me/velmoraofficialpublicchannel')">Join Channel</button><small>Official channel</small></div>
+<div class="card" style="--a:#46475a"><i>𝕏</i><strong>Follow on X</strong><p>Follow the official VELMORA account.</p><button disabled>Coming soon</button><small>Official link not configured</small></div>
+<div class="card" style="--a:#94305f"><i>👥</i><strong>Invite Friends</strong><p>Every qualified active referral increases mining speed by 0.1 V/hour.</p><button onclick="go(2)">View referrals</button><small>Referral dashboard</small></div>
 </div>
 </section>
 
 <section id="community" class="page">
-<div class="glass panel"><h2>Community</h2><p class="muted">Connect with the Velmora community.</p><div class="row">Community features coming soon.</div></div>
+<div class="glass panel"><h2>Community</h2><p class="muted">Connect with the VELMORA community.</p>
+<div class="row"><span>Official Telegram</span><b><a style="color:#eaa0bd" href="https://t.me/velmoraofficialpublicchannel" target="_blank" rel="noopener">Open channel</a></b></div>
+</div>
 </section>
 
 <section id="referrals" class="page">
 <div class="glass panel referral-panel">
-<h2>Your VELMORA Team</h2>
-<p class="muted">Invite friends and follow your team's mining activity.</p>
-
+<h2>Your VELMORA Team</h2><p class="muted">Invite friends and follow your team's mining activity.</p>
 <h2>Team Statistics</h2>
 <div class="referral-stats">
 <div class="referral-stat"><strong id="totalReferrals">0</strong><small>Total invited</small></div>
@@ -202,34 +189,84 @@ button:focus-visible{outline:2px solid var(--silver);outline-offset:3px}
 <div class="referral-stat"><strong id="notStartedReferrals">0</strong><small>Not started mining</small></div>
 <div class="referral-stat"><strong id="teamClaimedV">0.00 V</strong><small>Total claimed by team</small></div>
 </div>
-
-<div class="referral-total">
-<small>Currently mining across your team</small>
-<strong id="teamCurrentMiningV">0.0000 V</strong>
-</div>
-
+<div class="referral-total"><small>Currently mining across your team</small><strong id="teamCurrentMiningV">0.0000 V</strong></div>
 <h2>Your Invited Friends</h2>
 <div id="referralFriends"><div class="referral-empty">Your referral members will appear here.</div></div>
 <p class="muted" id="referralStatsMessage">Referral statistics load after Telegram login.</p>
-
-<div class="referral-box">
-<small>Your referral code</small>
-<strong id="referralCode">Loading…</strong>
-<button type="button" onclick="copyReferralCode()">Copy code</button>
-</div>
-
-<div class="referral-box">
-<small>Your personal referral link</small>
-<div class="referral-link" id="referralLink">Loading…</div>
-<button type="button" onclick="copyReferralLink()">Copy referral link</button>
-<button type="button" onclick="shareReferralLink()">Share with friends</button>
-</div>
-
+<div class="referral-box"><small>Your referral code</small><strong id="referralCode">Loading…</strong><button type="button" onclick="copyReferralCode()">Copy code</button></div>
+<div class="referral-box"><small>Your personal referral link</small><div class="referral-link" id="referralLink">Loading…</div><button type="button" onclick="copyReferralLink()">Copy referral link</button><button type="button" onclick="shareReferralLink()">Share with friends</button></div>
 <p class="muted" id="referralMessage">Your referral details will appear after Telegram login.</p>
 <div class="row"><span>Reward per qualified active referral</span><b>+0.1 V/hour</b></div>
 <div class="row"><span>Inactivity period</span><b>48 hours</b></div>
-
 <p class="muted">A referral qualifies after their first successful 12-hour claim. Active status is based on mining activity within 48 hours.</p>
+</div>
+</section>
+
+<section id="rewards" class="page">
+<div class="reward-hero">
+<div class="muted">VELMORA REWARDS CENTER</div>
+<div class="big">Earn More V</div>
+<p>Daily rewards · Streak milestones · Your reward history</p>
+</div>
+
+<div class="reward-card" style="margin-top:14px">
+<div class="reward-head"><h3>🎁 Daily Check-in</h3><span class="reward-pill" id="dailyStatus">Loading…</span></div>
+<p>Visit today's official VELMORA Telegram post, return here and claim your daily reward.</p>
+<div class="row"><span>Daily reward</span><b>2 V</b></div>
+<div class="row"><span>Current streak</span><b id="dailyStreak">0 days</b></div>
+<div class="row"><span>Today's total reward</span><b id="dailyNextReward">2 V</b></div>
+<button class="action-btn" id="dailyVisitBtn" style="width:100%;margin-top:12px" onclick="openDailyPost()" disabled>Open today's Telegram post</button>
+<button class="claim" id="dailyClaimBtn" onclick="claimDailyCheckin()" disabled>Claim 2 V</button>
+<div class="reward-message" id="dailyMessage">Connecting to rewards server…</div>
+</div>
+
+<div class="reward-card">
+<div class="reward-head"><h3>✨ Streak Milestones</h3><span class="reward-pill">35-day cycle</span></div>
+<p>Claim 2 V every day. Reach milestone days to earn extra bonus rewards.</p>
+<div class="row"><span>Current cycle</span><b id="streakCycle">1</b></div>
+<div class="row"><span>Next milestone</span><b id="nextMilestone">Day 7 · 20 V bonus</b></div>
+<div class="progress-track"><div class="progress-fill" id="streakProgress"></div></div>
+<div class="milestones" id="milestoneGrid">
+<div class="milestone"><b>Day 7</b><small>20 V</small></div>
+<div class="milestone"><b>Day 14</b><small>50 V</small></div>
+<div class="milestone"><b>Day 21</b><small>80 V</small></div>
+<div class="milestone"><b>Day 28</b><small>100 V</small></div>
+<div class="milestone"><b>Day 35</b><small>150 V</small></div>
+</div>
+<div class="muted">Miss a calendar day and your next streak starts again at Day 1. Previously earned rewards remain yours.</div>
+</div>
+
+<div class="reward-card">
+<h3>📋 Task Center</h3>
+<p>Complete VELMORA community tasks and earn rewards.</p>
+<div class="placeholder">More tasks are being prepared. They will appear here when their reward verification is ready.</div>
+</div>
+
+<div class="reward-card">
+<h3>👥 Referral Tasks</h3>
+<p>Invite friends and help them complete their first 12-hour mining claim.</p>
+<div class="row"><span>Qualified friends</span><b id="rewardQualifiedReferrals">0</b></div>
+<div class="row"><span>3 friends · bonus</span><b>30 V</b></div>
+<div class="row"><span>5 friends · bonus</span><b>50 V</b></div>
+<div class="row"><span>10 friends · bonus</span><b>100 V</b></div>
+<div class="row"><span>20 friends · bonus</span><b>300 V</b></div>
+<div class="reward-message">Referral milestone payouts are not active yet. We will enable claiming after the secure backend payout function is implemented.</div>
+<button class="action-btn" style="width:100%;margin-top:12px" onclick="go(2)">Invite friends</button>
+</div>
+
+<div class="reward-card">
+<h3>🏆 Achievements</h3>
+<div class="placeholder">Achievements and badges are coming soon.</div>
+</div>
+
+<div class="reward-card">
+<h3>🌟 Special Events</h3>
+<div class="placeholder">Special VELMORA events and limited-time rewards will appear here.</div>
+</div>
+
+<div class="reward-card">
+<div class="reward-head"><h3>📜 Reward History</h3><button class="action-btn" onclick="loadRewardHistory()">Refresh</button></div>
+<div id="rewardHistory"><div class="placeholder">Reward history will appear here after login.</div></div>
 </div>
 </section>
 
@@ -251,757 +288,345 @@ button:focus-visible{outline:2px solid var(--silver);outline-offset:3px}
 <button class="active" onclick="showPage('mining',this)"><span>⛏</span>Mining</button>
 <button onclick="showPage('community',this)"><span>👥</span>Community</button>
 <button onclick="showPage('referrals',this)"><span>↗</span>Referrals</button>
+<button onclick="showPage('rewards',this)"><span>🎁</span>Rewards</button>
 <button onclick="showPage('profile',this)"><span>◉</span>Profile</button>
 </nav>
 
 <script>
-const SUPABASE_FUNCTION_URL = "https://xbisgjjybwrmeommzpre.supabase.co/functions/v1/telegram-auth";
-const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_iStKwJJ25QnVjJHFvwpieg_jchjL7OR";
+const SUPABASE_FUNCTION_URL="https://xbisgjjybwrmeommzpre.supabase.co/functions/v1/telegram-auth";
+const SUPABASE_PUBLISHABLE_KEY="sb_publishable_iStKwJJ25QnVjJHFvwpieg_jchjL7OR";
+const DURATION_SECONDS=12*60*60;
+const BASE_MINING_RATE=1;
+const REFERRAL_RATE=0.1;
+const $=id=>document.getElementById(id);
 
-const DURATION_SECONDS = 12 * 60 * 60;
-const BASE_MINING_RATE = 1;
-const REFERRAL_RATE = 0.1;
+let tgUser=null,authReady=false,miningStateLoaded=false;
+let authMessage="Connecting securely to Telegram…",actionMessage="";
+let isBusy=false,stateRefreshInProgress=false,referralStatsLoading=false;
+let dailyState=null,dailyLoading=false,dailyClaimBusy=false,historyLoading=false;
+let miningState={running:false,claim_ready:false,remaining_seconds:DURATION_SECONDS,balance:0,mining_rate:BASE_MINING_RATE,active_referrals:0,expected_reward:12,current_mined:0};
+let remainingAtSync=DURATION_SECONDS,currentMinedAtSync=0,syncMonotonicTime=0;
+let currentReferralCode="",currentReferralLink="";
 
-const $ = id => document.getElementById(id);
-
-let tgUser = null;
-let authReady = false;
-let miningStateLoaded = false;
-let authMessage = "Connecting securely to Telegram…";
-let actionMessage = "";
-let isBusy = false;
-let stateRefreshInProgress = false;
-let referralStatsLoading = false;
-
-let miningState = {
-    running: false,
-    claim_ready: false,
-    remaining_seconds: DURATION_SECONDS,
-    balance: 0,
-    mining_rate: BASE_MINING_RATE,
-    active_referrals: 0,
-    expected_reward: 12,
-    current_mined: 0
-};
-
-let remainingAtSync = DURATION_SECONDS;
-let currentMinedAtSync = 0;
-let syncMonotonicTime = 0;
-
-let currentReferralCode = "";
-let currentReferralLink = "";
-
-// Preserve existing Telegram URL fallback.
-function userFromUrl() {
-    try {
-        const launch = new URLSearchParams(location.hash.slice(1)).get("tgWebAppData");
-        return JSON.parse(new URLSearchParams(launch || "").get("user"));
-    } catch(e) {
-        return null;
-    }
+function userFromUrl(){
+ try{
+  const launch=new URLSearchParams(location.hash.slice(1)).get("tgWebAppData");
+  return JSON.parse(new URLSearchParams(launch||"").get("user"));
+ }catch(e){return null}
+}
+function getTelegramInitData(){
+ const tg=window.Telegram&&window.Telegram.WebApp;
+ if(tg&&typeof tg.initData==="string"&&tg.initData)return tg.initData;
+ try{return new URLSearchParams(location.hash.slice(1)).get("tgWebAppData")||""}catch(e){return ""}
+}
+function getAvailableMiningRate(){return BASE_MINING_RATE+(Number(miningState.active_referrals)||0)*REFERRAL_RATE}
+function formatV(value,decimals=2){const n=Number(value);return(Number.isFinite(n)?n:0).toFixed(decimals)+" V"}
+function getReferralCode(user){return user.username?user.username.replace(/^@/,"").toLowerCase():"user_"+user.id}
+function getReferralLink(code){return "https://t.me/VelmoraTapBot?startapp="+encodeURIComponent(code)}
+function loadReferralDetails(user){
+ currentReferralCode=getReferralCode(user);currentReferralLink=getReferralLink(currentReferralCode);
+ $("referralCode").textContent=user.username?"@"+currentReferralCode:currentReferralCode;
+ $("referralLink").textContent=currentReferralLink;
+ $("profileReferralCode").textContent=user.username?"@"+currentReferralCode:currentReferralCode;
+ $("referralMessage").textContent=user.username?"Your Telegram username is your referral code.":"A user ID-based referral code is being used.";
+}
+function renderReferralStats(stats){
+ if(!stats||stats.success!==true)throw new Error("Referral statistics response is invalid.");
+ $("totalReferrals").textContent=Number(stats.total_referrals||0).toLocaleString();
+ $("qualifiedReferrals").textContent=Number(stats.qualified_referrals||0).toLocaleString();
+ $("activeReferrals").textContent=Number(stats.active_referrals||0).toLocaleString();
+ $("inactiveReferrals").textContent=Number(stats.inactive_referrals||0).toLocaleString();
+ $("notStartedReferrals").textContent=Number(stats.not_started_referrals||0).toLocaleString();
+ $("teamClaimedV").textContent=formatV(stats.total_claimed_v,2);
+ $("teamCurrentMiningV").textContent=formatV(stats.team_current_mining_v,4);
+ $("rewardQualifiedReferrals").textContent=Number(stats.qualified_referrals||0);
+ const box=$("referralFriends");box.replaceChildren();
+ const friends=Array.isArray(stats.referrals)?stats.referrals:[];
+ if(!friends.length){
+  const empty=document.createElement("div");empty.className="referral-empty";
+  empty.textContent="No invited friends yet. Share your referral link to grow your team.";box.appendChild(empty);
+ }else friends.forEach(friend=>{
+  const card=document.createElement("div");card.className="referral-friend";
+  const head=document.createElement("div");head.className="referral-friend-head";
+  const name=document.createElement("strong");name.className="referral-friend-name";name.textContent=friend.username||"Telegram user";head.appendChild(name);
+  const badges=document.createElement("div");badges.className="referral-badges";
+  const q=document.createElement("span");q.className="referral-badge";q.textContent=friend.qualification_status==="qualified"?"Qualified":"Pending";badges.appendChild(q);
+  const a=document.createElement("span");a.className="referral-badge";
+  const status=friend.activity_status||"not_started";a.textContent=status==="active"?"Active":status==="inactive"?"Inactive":"Not started";badges.appendChild(a);
+  head.appendChild(badges);card.appendChild(head);
+  const details=document.createElement("div");details.className="referral-friend-details";
+  [["Claimed coins",formatV(friend.claimed_v,2)],["Currently mining",formatV(friend.current_mining_v,4)],["Total mined",formatV(friend.total_mined_v,4)],["Claimed sessions",String(Number(friend.claimed_sessions||0))]].forEach(([label,value])=>{
+   const item=document.createElement("div"),small=document.createElement("small"),strong=document.createElement("strong");
+   small.textContent=label;strong.textContent=value;item.append(small,strong);details.appendChild(item);
+  });
+  card.append(head,details);box.appendChild(card);
+ });
+ $("referralStatsMessage").textContent=friends.length?"Showing referral and mining information from Supabase.":"No referrals have joined through your link yet.";
+}
+async function refreshReferralStats(){
+ if(!authReady||referralStatsLoading)return;
+ referralStatsLoading=true;$("referralStatsMessage").textContent="Loading referral statistics…";
+ try{const result=await backendRequest("referrals");renderReferralStats(result.referrals)}
+ catch(e){$("referralStatsMessage").textContent="Could not load referral statistics. Please try again.";console.error(e)}
+ finally{referralStatsLoading=false}
+}
+async function copyText(text,message){
+ try{
+  if(navigator.clipboard&&window.isSecureContext)await navigator.clipboard.writeText(text);
+  else{const field=document.createElement("textarea");field.value=text;field.style.position="fixed";field.style.opacity="0";document.body.appendChild(field);field.select();const copied=document.execCommand("copy");field.remove();if(!copied)throw new Error("Copy unavailable")}
+  $("referralMessage").textContent=message;
+ }catch(e){$("referralMessage").textContent="Copy failed. Please copy manually."}
+}
+function copyReferralCode(){if(currentReferralCode)copyText(currentReferralCode,"Referral code copied.")}
+function copyReferralLink(){if(currentReferralLink)copyText(currentReferralLink,"Referral link copied.")}
+function shareReferralLink(){
+ if(!currentReferralLink)return;
+ const url="https://t.me/share/url?url="+encodeURIComponent(currentReferralLink)+"&text="+encodeURIComponent("Join me on VELMORA!");
+ const tg=window.Telegram&&window.Telegram.WebApp;
+ if(tg&&typeof tg.openTelegramLink==="function")tg.openTelegramLink(url);else window.open(url,"_blank","noopener");
+}
+function loadTelegramProfile(user){
+ const tg=window.Telegram&&window.Telegram.WebApp;
+ if(tg){try{tg.ready();tg.expand()}catch(e){}}
+ $("telegramUserId").textContent=user.id||"Not available";
+ $("telegramUsername").textContent=user.username?"@"+user.username:"No username set";
+ $("telegramFirstName").textContent=user.first_name||"Not available";
+ $("welcomeName").textContent=(user.first_name||"Telegram user")+" · total balance";
+ loadReferralDetails(user);
+}
+async function backendRequest(action){
+ const initData=getTelegramInitData();
+ if(!initData)throw new Error("Telegram launch data missing. Close and reopen VELMORA from the bot.");
+ const response=await fetch(SUPABASE_FUNCTION_URL,{
+  method:"POST",
+  headers:{"Content-Type":"application/json","apikey":SUPABASE_PUBLISHABLE_KEY},
+  body:JSON.stringify({initData,action})
+ });
+ let result={};try{result=await response.json()}catch(e){}
+ if(response.status===401)throw new Error("Telegram session expired. Reopen VELMORA from Telegram.");
+ if(!response.ok||!result.success)throw new Error(result.error||"VELMORA server request failed.");
+ return result;
+}
+function currentRemainingSeconds(){
+ if(!miningState.running)return DURATION_SECONDS;
+ if(miningState.claim_ready)return 0;
+ const elapsed=Math.floor((performance.now()-syncMonotonicTime)/1000);
+ return Math.max(0,remainingAtSync-elapsed);
+}
+function currentMinedAmount(){
+ if(!miningState.running)return 0;
+ const elapsed=Math.max(0,(performance.now()-syncMonotonicTime)/1000);
+ return Math.min(miningState.expected_reward,currentMinedAtSync+elapsed*miningState.mining_rate/3600);
+}
+function applyMiningState(s){
+ if(!s||s.success!==true)throw new Error("Server did not return a valid mining status.");
+ const balance=Number(s.balance),rate=Number(s.mining_rate);
+ if(!Number.isFinite(balance)||balance<0||!Number.isFinite(rate)||rate<BASE_MINING_RATE)throw new Error("Server returned invalid mining data.");
+ miningStateLoaded=true;
+ miningState={running:s.running===true,claim_ready:s.claim_ready===true,remaining_seconds:Number(s.remaining_seconds)||0,balance,mining_rate:rate,active_referrals:Math.max(0,Number(s.active_referrals)||0),expected_reward:Number.isFinite(Number(s.expected_reward))?Number(s.expected_reward):rate*12,current_mined:Math.max(0,Number(s.current_mined)||0),started_at:s.started_at||null};
+ remainingAtSync=miningState.running?Math.max(0,Math.min(DURATION_SECONDS,miningState.remaining_seconds)):DURATION_SECONDS;
+ currentMinedAtSync=miningState.current_mined;syncMonotonicTime=performance.now();update();
+}
+async function refreshMiningState(){
+ if(!authReady||stateRefreshInProgress)return;
+ stateRefreshInProgress=true;
+ try{const r=await backendRequest("state");applyMiningState(r.mining);actionMessage="";update()}
+ finally{stateRefreshInProgress=false}
+}
+async function connectTelegram(){
+ const tg=window.Telegram&&window.Telegram.WebApp;
+ if(tg){try{tg.ready();tg.expand()}catch(e){}}
+ let initData=getTelegramInitData(),attempts=0;
+ while(!initData&&attempts<20){await new Promise(r=>setTimeout(r,500));initData=getTelegramInitData();attempts++}
+ if(!initData){authMessage="Open VELMORA using the Telegram bot.";update();return}
+ authMessage="Verifying your Telegram account…";update();
+ try{
+  const result=await backendRequest("auth");tgUser=result.user;loadTelegramProfile(tgUser);authReady=true;authMessage="";
+  try{await refreshMiningState()}catch(e){actionMessage="Telegram verified, but mining status could not load. Please retry.";console.error(e)}
+  await Promise.allSettled([refreshReferralStats(),loadDailyState(),loadRewardHistory()]);
+  update();
+ }catch(e){authReady=false;authMessage=e.message||"Login verification failed.";console.error(e);update()}
 }
 
-function getTelegramInitData() {
-    const tg = window.Telegram && window.Telegram.WebApp;
-
-    if (tg && typeof tg.initData === "string" && tg.initData) {
-        return tg.initData;
-    }
-
-    try {
-        return new URLSearchParams(location.hash.slice(1)).get("tgWebAppData") || "";
-    } catch(e) {
-        return "";
-    }
+/* MINING */
+async function coinClick(){
+ if(!authReady||!miningStateLoaded||isBusy||miningState.running)return;
+ isBusy=true;actionMessage="Starting your mining session…";update();
+ try{
+  const r=await backendRequest("start");
+  if(!r.mining||r.mining.success!==true)throw new Error(r.mining?.error||"Could not start mining.");
+  actionMessage="";await refreshMiningState();
+ }catch(e){actionMessage=e.message||"Could not start mining.";console.error(e)}
+ finally{isBusy=false;update()}
+}
+async function claimRewards(){
+ if(!authReady||!miningStateLoaded||isBusy||!miningState.running||currentRemainingSeconds()>0)return;
+ isBusy=true;actionMessage="Claiming your reward securely…";update();
+ try{
+  const r=await backendRequest("claim");
+  if(!r.mining||r.mining.success!==true){
+   const reason=r.mining?.error;
+   if(reason==="too_early"){await refreshMiningState();throw new Error("Your 12-hour session is not complete yet.")}
+   if(reason==="no_active_session"||reason==="already_claimed"){await refreshMiningState();throw new Error("This session has already been claimed or is no longer active.")}
+   throw new Error(reason||"Reward claim failed.");
+  }
+  actionMessage="";await refreshMiningState();await refreshReferralStats();actionMessage="Reward successfully added to your VELMORA balance.";
+ }catch(e){actionMessage=e.message||"Could not claim reward.";console.error(e)}
+ finally{isBusy=false;update()}
+}
+function update(){
+ const running=miningState.running,left=running?currentRemainingSeconds():DURATION_SECONDS;
+ const done=running&&(miningState.claim_ready||left===0);
+ const h=Math.floor(left/3600),m=Math.floor(left%3600/60),s=Math.floor(left%60);
+ $("session").textContent=(running?currentMinedAmount():0).toFixed(4)+" V";
+ const bal=miningStateLoaded?miningState.balance.toFixed(2)+" V":"Loading…";
+ $("balance").textContent=$("profileBalance").textContent=bal;
+ $("timer").textContent=[h,m,s].map(x=>String(x).padStart(2,"0")).join(":");
+ const activeRate=getAvailableMiningRate(),shownRate=running?miningState.mining_rate:activeRate;
+ $("miningSpeed").textContent="⚡ "+shownRate.toFixed(2)+" V / hour";
+ $("profileMiningSpeed").textContent=activeRate.toFixed(2)+" V/hour";
+ $("profileActiveReferrals").textContent=String(miningState.active_referrals);
+ $("sessionReward").textContent=running?"Session reward: "+formatV(miningState.expected_reward,2):"Next session reward: "+formatV(activeRate*12,2);
+ $("ring").classList.toggle("active",running);
+ $("progress").style.strokeDashoffset=100-(DURATION_SECONDS-left)/DURATION_SECONDS*100;
+ $("progress").style.opacity=running?1:0;
+ $("status").textContent=!authReady?authMessage:isBusy?(actionMessage||"Please wait…"):actionMessage||(done?"Session complete!":running?"Mining active":"Tap the coin to start mining");
+ $("hint").textContent=!authReady?"Secure Telegram sign-in is required.":done?"Your reward is ready to claim.":running?"Session speed is locked. New referral changes apply next session.":"Your referral bonuses will apply to your next session.";
+ $("coin").disabled=!authReady||!miningStateLoaded||isBusy||running;
+ $("claim").disabled=!authReady||!miningStateLoaded||isBusy||!done;
 }
 
-function getAvailableMiningRate() {
-    return BASE_MINING_RATE +
-        (Number(miningState.active_referrals) || 0) * REFERRAL_RATE;
+/* DAILY CHECK-IN */
+async function loadDailyState(){
+ if(!authReady||dailyLoading)return;
+ dailyLoading=true;
+ $("dailyMessage").textContent="Loading today's check-in…";
+ try{
+  const result=await backendRequest("daily_state");
+  const state=result.daily;
+  if(!state||state.success!==true)throw new Error(state?.message||"Daily check-in status unavailable.");
+  dailyState=state;renderDailyState();
+ }catch(e){
+  $("dailyMessage").textContent=e.message||"Could not load daily check-in.";
+  $("dailyStatus").textContent="Unavailable";
+  $("dailyVisitBtn").disabled=true;$("dailyClaimBtn").disabled=true;
+  console.error("Daily state error:",e);
+ }finally{dailyLoading=false}
+}
+function renderDailyState(){
+ if(!dailyState)return;
+ const claimed=dailyState.already_claimed===true;
+ const url=dailyState.channel_url||"";
+ const streak=Number(dailyState.current_streak)||0;
+ const nextDay=Number(dailyState.next_streak_day)||1;
+ const milestone=Number(dailyState.next_milestone_reward)||0;
+ $("dailyStatus").textContent=claimed?"Claimed today":"Ready";
+ $("dailyStreak").textContent=streak+" days";
+ $("dailyNextReward").textContent=formatV(dailyState.next_reward_total??(2+milestone),2);
+ $("streakCycle").textContent=String(dailyState.cycle_number||1);
+ $("dailyVisitBtn").disabled=!authReady||!url;
+ $("dailyClaimBtn").disabled=!authReady||claimed||dailyClaimBusy;
+ $("dailyClaimBtn").textContent=claimed?"Already claimed today":"Claim "+formatV(dailyState.daily_reward||2,0);
+ $("dailyMessage").textContent=claimed
+  ?"Today's check-in is complete. Come back tomorrow to continue your streak."
+  :url
+   ?"Open today's official Telegram post, then return here and claim your reward."
+   :"Today's Telegram post has not been configured yet.";
+ const milestones=[7,14,21,28,35],rewards=[20,50,80,100,150];
+ const grid=$("milestoneGrid");grid.replaceChildren();
+ milestones.forEach((day,i)=>{
+  const item=document.createElement("div");item.className="milestone"+(streak>=day?" done":"");
+  const b=document.createElement("b"),small=document.createElement("small");
+  b.textContent="Day "+day;small.textContent=rewards[i]+" V";
+  item.append(b,small);grid.appendChild(item);
+ });
+ const progress=Math.min(100,Math.max(0,(streak/35)*100));
+ $("streakProgress").style.width=progress+"%";
+ const nextIndex=milestones.findIndex(d=>d>streak);
+ $("nextMilestone").textContent=nextIndex<0?"Cycle complete": "Day "+milestones[nextIndex]+" · "+rewards[nextIndex]+" V bonus";
+}
+function openDailyPost(){
+ if(!dailyState||!dailyState.channel_url)return;
+ openExternal(dailyState.channel_url);
+}
+function openExternal(url){
+ const tg=window.Telegram&&window.Telegram.WebApp;
+ if(tg&&typeof tg.openTelegramLink==="function"&&url.startsWith("https://t.me/"))tg.openTelegramLink(url);
+ else window.open(url,"_blank","noopener");
+}
+async function claimDailyCheckin(){
+ if(!authReady||!dailyState||dailyState.already_claimed||dailyClaimBusy)return;
+ dailyClaimBusy=true;$("dailyClaimBtn").disabled=true;$("dailyMessage").textContent="Claiming your daily reward securely…";
+ try{
+  const result=await backendRequest("daily_claim");
+  const data=result.daily;
+  if(!data||data.success!==true){
+   const reason=data?.status||data?.error||data?.message||"Daily reward claim failed.";
+   if(reason==="already_claimed"){
+    await loadDailyState();
+    throw new Error("You have already claimed today's reward.");
+   }
+   throw new Error(reason);
+  }
+  $("dailyMessage").textContent="Daily reward successfully claimed!";
+  await Promise.allSettled([loadDailyState(),refreshMiningState(),loadRewardHistory()]);
+ }catch(e){
+  $("dailyMessage").textContent=e.message||"Could not claim daily reward.";
+  console.error("Daily claim error:",e);
+ }finally{dailyClaimBusy=false;if(dailyState)renderDailyState()}
 }
 
-function formatV(value, decimals = 2) {
-    const number = Number(value);
-    return (Number.isFinite(number) ? number : 0).toFixed(decimals) + " V";
+/* REWARD HISTORY */
+async function loadRewardHistory(){
+ if(!authReady||historyLoading)return;
+ historyLoading=true;
+ $("rewardHistory").textContent="Loading reward history…";
+ try{
+  const result=await backendRequest("reward_history");
+  const data=result.history;
+  if(!data||data.success!==true)throw new Error("Reward history response invalid.");
+  const rewards=Array.isArray(data.rewards)?data.rewards:[];
+  const container=$("rewardHistory");container.replaceChildren();
+  if(!rewards.length){
+   const empty=document.createElement("div");empty.className="placeholder";empty.textContent="No rewards have been claimed yet.";container.appendChild(empty);
+  }else rewards.forEach(item=>{
+   const row=document.createElement("div");row.className="history-item";
+   const info=document.createElement("div"),title=document.createElement("b"),date=document.createElement("small"),amount=document.createElement("div");
+   title.textContent=item.description||String(item.reward_type||"Reward").replaceAll("_"," ");
+   date.textContent=item.created_at?new Date(item.created_at).toLocaleString():"";
+   amount.className="history-amount";amount.textContent="+"+formatV(item.amount,2);
+   info.append(title,date);row.append(info,amount);container.appendChild(row);
+  });
+ }catch(e){
+  $("rewardHistory").textContent=e.message||"Could not load reward history.";
+  console.error("Reward history error:",e);
+ }finally{historyLoading=false}
 }
 
-function getReferralCode(user) {
-    return user.username
-        ? user.username.replace(/^@/, "").toLowerCase()
-        : "user_" + user.id;
+/* NAVIGATION */
+function go(n){
+ const ids=["mining","community","referrals","rewards","profile"];
+ showPage(ids[n],document.querySelectorAll("nav button")[n]);
 }
-
-function getReferralLink(code) {
-    return "https://t.me/VelmoraTapBot?startapp=" + encodeURIComponent(code);
+function showPage(id,button){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ $(id).classList.add("active");
+ document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+ button.classList.add("active");window.scrollTo(0,0);
+ if(id==="mining"&&authReady)refreshMiningState().catch(e=>{actionMessage=e.message;update()});
+ if(id==="referrals"&&authReady)refreshReferralStats();
+ if(id==="rewards"&&authReady)Promise.allSettled([loadDailyState(),loadRewardHistory()]);
 }
-
-function loadReferralDetails(user) {
-    currentReferralCode = getReferralCode(user);
-    currentReferralLink = getReferralLink(currentReferralCode);
-
-    $("referralCode").textContent = user.username
-        ? "@" + currentReferralCode
-        : currentReferralCode;
-
-    $("referralLink").textContent = currentReferralLink;
-
-    $("profileReferralCode").textContent = user.username
-        ? "@" + currentReferralCode
-        : currentReferralCode;
-
-    $("referralMessage").textContent = user.username
-        ? "Your Telegram username is your referral code."
-        : "You do not have a Telegram username. A user ID-based referral code is being used.";
-}
-
-// SAFE referral data rendering
-function renderReferralStats(stats) {
-    if (!stats || stats.success !== true) {
-        throw new Error("Referral statistics response is invalid.");
-    }
-
-    $("totalReferrals").textContent =
-        Number(stats.total_referrals || 0).toLocaleString();
-
-    $("qualifiedReferrals").textContent =
-        Number(stats.qualified_referrals || 0).toLocaleString();
-
-    $("activeReferrals").textContent =
-        Number(stats.active_referrals || 0).toLocaleString();
-
-    $("inactiveReferrals").textContent =
-        Number(stats.inactive_referrals || 0).toLocaleString();
-
-    $("notStartedReferrals").textContent =
-        Number(stats.not_started_referrals || 0).toLocaleString();
-
-    $("teamClaimedV").textContent = formatV(stats.total_claimed_v, 2);
-    $("teamCurrentMiningV").textContent =
-        formatV(stats.team_current_mining_v, 4);
-
-    const container = $("referralFriends");
-    container.replaceChildren();
-
-    const friends = Array.isArray(stats.referrals) ? stats.referrals : [];
-
-    if (friends.length === 0) {
-        const empty = document.createElement("div");
-        empty.className = "referral-empty";
-        empty.textContent = "No invited friends yet. Share your referral link to grow your team.";
-        container.appendChild(empty);
-    } else {
-        friends.forEach(friend => {
-            const card = document.createElement("div");
-            card.className = "referral-friend";
-
-            const head = document.createElement("div");
-            head.className = "referral-friend-head";
-
-            const name = document.createElement("strong");
-            name.className = "referral-friend-name";
-            name.textContent = friend.username || "Telegram user";
-            head.appendChild(name);
-
-            const badges = document.createElement("div");
-            badges.className = "referral-badges";
-
-            const qualification = document.createElement("span");
-            qualification.className = "referral-badge";
-            qualification.textContent =
-                friend.qualification_status === "qualified" ? "Qualified" : "Pending";
-
-            badges.appendChild(qualification);
-
-            const activity = document.createElement("span");
-            activity.className = "referral-badge";
-
-            const activityStatus = friend.activity_status || "not_started";
-            activity.textContent =
-                activityStatus === "active" ? "Active" :
-                activityStatus === "inactive" ? "Inactive" :
-                "Not started";
-
-            badges.appendChild(activity);
-            head.appendChild(badges);
-            card.appendChild(head);
-
-            const details = document.createElement("div");
-            details.className = "referral-friend-details";
-
-            const metrics = [
-                ["Claimed coins", formatV(friend.claimed_v, 2)],
-                ["Currently mining", formatV(friend.current_mining_v, 4)],
-                ["Total mined", formatV(friend.total_mined_v, 4)],
-                ["Claimed sessions", String(Number(friend.claimed_sessions || 0))]
-            ];
-
-            metrics.forEach(([label, value]) => {
-                const item = document.createElement("div");
-
-                const small = document.createElement("small");
-                small.textContent = label;
-
-                const strong = document.createElement("strong");
-                strong.textContent = value;
-
-                item.appendChild(small);
-                item.appendChild(strong);
-                details.appendChild(item);
-            });
-
-            card.appendChild(details);
-            container.appendChild(card);
-        });
-    }
-
-    $("referralStatsMessage").textContent = friends.length
-        ? "Showing referral and mining information from Supabase."
-        : "No referrals have joined through your link yet.";
-}
-
-async function refreshReferralStats() {
-    if (!authReady || referralStatsLoading) return;
-
-    referralStatsLoading = true;
-    $("referralStatsMessage").textContent = "Loading referral statistics…";
-
-    try {
-        const result = await backendRequest("referrals");
-        renderReferralStats(result.referrals);
-    } catch(error) {
-        $("referralStatsMessage").textContent =
-            "Could not load referral statistics. Please try again.";
-        console.error("VELMORA referral statistics error:", error);
-    } finally {
-        referralStatsLoading = false;
-    }
-}
-
-async function copyText(text, successMessage) {
-    try {
-        if (navigator.clipboard && window.isSecureContext) {
-            await navigator.clipboard.writeText(text);
-        } else {
-            const field = document.createElement("textarea");
-            field.value = text;
-            field.style.position = "fixed";
-            field.style.opacity = "0";
-            document.body.appendChild(field);
-            field.select();
-
-            const copied = document.execCommand("copy");
-            field.remove();
-
-            if (!copied) throw new Error("Copy not available");
-        }
-
-        $("referralMessage").textContent = successMessage;
-    } catch(error) {
-        $("referralMessage").textContent =
-            "Copy failed. Please select and copy the link manually.";
-        console.error("Referral copy error:", error);
-    }
-}
-
-function copyReferralCode() {
-    if (!currentReferralCode) return;
-    copyText(currentReferralCode, "Referral code copied.");
-}
-
-function copyReferralLink() {
-    if (!currentReferralLink) return;
-    copyText(currentReferralLink, "Referral link copied.");
-}
-
-function shareReferralLink() {
-    if (!currentReferralLink) return;
-
-    const text = "Join me on VELMORA! Open the app using my referral link.";
-
-    const shareUrl = "https://t.me/share/url?url=" +
-        encodeURIComponent(currentReferralLink) +
-        "&text=" + encodeURIComponent(text);
-
-    const tg = window.Telegram && window.Telegram.WebApp;
-
-    if (tg && typeof tg.openTelegramLink === "function") {
-        tg.openTelegramLink(shareUrl);
-    } else {
-        window.open(shareUrl, "_blank", "noopener");
-    }
-}
-
-function loadTelegramProfile(user) {
-    const tg = window.Telegram && window.Telegram.WebApp;
-
-    if (tg) {
-        try {
-            tg.ready();
-            tg.expand();
-        } catch(e) {}
-    }
-
-    $("telegramUserId").textContent = user.id || "Not available";
-    $("telegramUsername").textContent = user.username ? "@" + user.username : "No username set";
-    $("telegramFirstName").textContent = user.first_name || "Not available";
-    $("welcomeName").textContent =
-        (user.first_name || "Telegram user") + " · total balance";
-
-    loadReferralDetails(user);
-}
-
-// Every request is authenticated using the original Telegram initData.
-async function backendRequest(action) {
-    const initData = getTelegramInitData();
-
-    if (!initData) {
-        throw new Error("Telegram launch data missing. Close and reopen VELMORA from the bot.");
-    }
-
-    const response = await fetch(SUPABASE_FUNCTION_URL, {
-        method: "POST",
-        headers: {
-            "Content-Type": "application/json",
-            "apikey": SUPABASE_PUBLISHABLE_KEY
-        },
-        body: JSON.stringify({
-            initData,
-            action
-        })
-    });
-
-    let result = {};
-
-    try {
-        result = await response.json();
-    } catch(e) {}
-
-    if (response.status === 401) {
-        throw new Error("Telegram session expired or could not be verified. Close and reopen VELMORA from Telegram.");
-    }
-
-    if (!response.ok || !result.success) {
-        throw new Error(result.error || "VELMORA server request failed.");
-    }
-
-    return result;
-}
-
-function currentRemainingSeconds() {
-    if (!miningState.running) return DURATION_SECONDS;
-    if (miningState.claim_ready) return 0;
-
-    const elapsed =
-        Math.floor((performance.now() - syncMonotonicTime) / 1000);
-
-    return Math.max(0, remainingAtSync - elapsed);
-}
-
-function currentMinedAmount() {
-    if (!miningState.running) return 0;
-
-    const elapsed = Math.max(
-        0,
-        (performance.now() - syncMonotonicTime) / 1000
-    );
-
-    const earnedSinceSync =
-        elapsed * miningState.mining_rate / 3600;
-
-    const cap = miningState.expected_reward;
-
-    return Math.min(
-        cap,
-        currentMinedAtSync + earnedSinceSync
-    );
-}
-
-function applyMiningState(serverState) {
-    if (!serverState || serverState.success !== true) {
-        throw new Error("Server did not return a valid mining status.");
-    }
-
-    const balance = Number(serverState.balance);
-    const rate = Number(serverState.mining_rate);
-    const activeReferrals = Number(serverState.active_referrals || 0);
-    const expectedReward = Number(serverState.expected_reward);
-    const currentMined = Number(serverState.current_mined || 0);
-
-    if (!Number.isFinite(balance) || balance < 0) {
-        throw new Error("Server returned an invalid balance.");
-    }
-
-    if (!Number.isFinite(rate) || rate < BASE_MINING_RATE) {
-        throw new Error("Server returned an invalid mining rate.");
-    }
-
-    miningStateLoaded = true;
-
-    miningState = {
-        running: serverState.running === true,
-        claim_ready: serverState.claim_ready === true,
-        remaining_seconds: Number(serverState.remaining_seconds) || 0,
-        balance,
-        mining_rate: rate,
-        active_referrals: Math.max(0, activeReferrals),
-        expected_reward: Number.isFinite(expectedReward)
-            ? expectedReward
-            : rate * 12,
-        current_mined: Math.max(0, currentMined),
-        started_at: serverState.started_at || null
-    };
-
-    remainingAtSync = miningState.running
-        ? Math.max(0, Math.min(DURATION_SECONDS, miningState.remaining_seconds))
-        : DURATION_SECONDS;
-
-    currentMinedAtSync = miningState.current_mined;
-    syncMonotonicTime = performance.now();
-
-    update();
-}
-
-async function refreshMiningState() {
-    if (!authReady || stateRefreshInProgress) return;
-
-    stateRefreshInProgress = true;
-
-    try {
-        const result = await backendRequest("state");
-        applyMiningState(result.mining);
-        actionMessage = "";
-        update();
-    } finally {
-        stateRefreshInProgress = false;
-    }
-}
-
-async function connectTelegram() {
-    const tg = window.Telegram && window.Telegram.WebApp;
-
-    if (tg) {
-        try {
-            tg.ready();
-            tg.expand();
-        } catch(e) {}
-    }
-
-    let initData = getTelegramInitData();
-    let attempts = 0;
-
-    while (!initData && attempts < 20) {
-        await new Promise(resolve => setTimeout(resolve, 500));
-        initData = getTelegramInitData();
-        attempts++;
-    }
-
-    if (!initData) {
-        authMessage = "Open VELMORA using the Telegram bot.";
-        update();
-        return;
-    }
-
-    authMessage = "Verifying your Telegram account…";
-    update();
-
-    try {
-        const result = await backendRequest("auth");
-
-        tgUser = result.user;
-        loadTelegramProfile(tgUser);
-        authReady = true;
-        authMessage = "";
-
-        try {
-            await refreshMiningState();
-            console.log("VELMORA Telegram account verified; server mining state loaded.");
-        } catch(stateError) {
-            actionMessage =
-                "Telegram verified, but mining status could not load. Please retry.";
-            console.error("Mining state error:", stateError);
-        }
-
-        await refreshReferralStats();
-        update();
-
-    } catch(error) {
-        authReady = false;
-        authMessage = error.message ||
-            "Login verification failed. Reopen VELMORA from Telegram.";
-
-        console.error("VELMORA login error:", error);
-        update();
-    }
-}
-
-// SERVER-SIDE MINING
-async function coinClick() {
-    if (!authReady || !miningStateLoaded || isBusy || miningState.running) return;
-
-    isBusy = true;
-    actionMessage = "Starting your mining session…";
-    update();
-
-    try {
-        const result = await backendRequest("start");
-
-        if (!result.mining || result.mining.success !== true) {
-            throw new Error(result.mining?.error || "Could not start mining.");
-        }
-
-        actionMessage = "";
-        await refreshMiningState();
-
-    } catch(error) {
-        actionMessage = error.message || "Could not start mining.";
-        console.error("Mining start error:", error);
-
-    } finally {
-        isBusy = false;
-        update();
-    }
-}
-
-async function claimRewards() {
-    if (
-        !authReady ||
-        !miningStateLoaded ||
-        isBusy ||
-        !miningState.running ||
-        currentRemainingSeconds() > 0
-    ) return;
-
-    isBusy = true;
-    actionMessage = "Claiming your reward securely…";
-    update();
-
-    try {
-        const result = await backendRequest("claim");
-
-        if (!result.mining || result.mining.success !== true) {
-            const reason = result.mining?.error;
-
-            if (reason === "too_early") {
-                await refreshMiningState();
-                throw new Error("Your 12-hour session is not complete yet.");
-            }
-
-            if (
-                reason === "no_active_session" ||
-                reason === "already_claimed"
-            ) {
-                await refreshMiningState();
-                throw new Error("This session has already been claimed or is no longer active.");
-            }
-
-            throw new Error(reason || "Reward claim failed.");
-        }
-
-        actionMessage = "";
-        await refreshMiningState();
-
-        await refreshReferralStats();
-
-        actionMessage =
-            "Reward successfully added to your VELMORA balance.";
-
-    } catch(error) {
-        actionMessage = error.message || "Could not claim reward.";
-        console.error("Mining claim error:", error);
-
-    } finally {
-        isBusy = false;
-        update();
-    }
-}
-
-function update() {
-    const running = miningState.running;
-    const left = running ? currentRemainingSeconds() : DURATION_SECONDS;
-    const done = running &&
-        (miningState.claim_ready || left === 0);
-
-    const hours = Math.floor(left / 3600);
-    const minutes = Math.floor((left % 3600) / 60);
-    const seconds = Math.floor(left % 60);
-
-    const mined = running ? currentMinedAmount() : 0;
-
-    $("session").textContent = mined.toFixed(4) + " V";
-
-    const displayedBalance = miningStateLoaded
-        ? miningState.balance.toFixed(2) + " V"
-        : "Loading…";
-
-    $("balance").textContent =
-        $("profileBalance").textContent = displayedBalance;
-
-    $("timer").textContent = [hours,minutes,seconds]
-        .map(x => String(x).padStart(2,"0"))
-        .join(":");
-
-    const activeRate = getAvailableMiningRate();
-
-    // The current session uses its locked mining rate.
-    // New sessions use the latest active referral rate.
-    const shownRate = running
-        ? miningState.mining_rate
-        : activeRate;
-
-    $("miningSpeed").textContent =
-        "⚡ " + shownRate.toFixed(2) + " V / hour";
-
-    $("profileMiningSpeed").textContent =
-        activeRate.toFixed(2) + " V/hour";
-
-    $("profileActiveReferrals").textContent =
-        String(miningState.active_referrals);
-
-    $("sessionReward").textContent = running
-        ? "Session reward: " + formatV(miningState.expected_reward, 2)
-        : "Next session reward: " + formatV(activeRate * 12, 2);
-
-    $("ring").classList.toggle("active", running);
-
-    $("progress").style.strokeDashoffset =
-        100 - (DURATION_SECONDS - left) /
-        DURATION_SECONDS * 100;
-
-    $("progress").style.opacity = running ? 1 : 0;
-
-    let statusText;
-
-    if (!authReady) {
-        statusText = authMessage;
-    } else if (isBusy) {
-        statusText = actionMessage || "Please wait…";
-    } else if (actionMessage) {
-        statusText = actionMessage;
-    } else if (done) {
-        statusText = "Session complete!";
-    } else if (running) {
-        statusText = "Mining active";
-    } else {
-        statusText = "Tap the coin to start mining";
-    }
-
-    $("status").textContent = statusText;
-
-    $("hint").textContent = !authReady
-        ? "Secure Telegram sign-in is required to use mining."
-        : done
-            ? "Your reward is ready to claim."
-            : running
-                ? "Session speed is locked. New referral changes apply next session."
-                : "Your referral bonuses will apply to your next session.";
-
-    $("coin").disabled =
-        !authReady ||
-        !miningStateLoaded ||
-        isBusy ||
-        running;
-
-    $("claim").disabled =
-        !authReady ||
-        !miningStateLoaded ||
-        isBusy ||
-        !done;
-}
-
-// ACTIVITY LINKS
-const LINKS = {telegram:"",x:""};
-
-function openLink(name, button) {
-    const note = button.nextElementSibling;
-
-    if (!LINKS[name]) {
-        note.textContent = "Official link not added yet";
-        return;
-    }
-
-    window.open(LINKS[name], "_blank", "noopener");
-}
-
-document.querySelectorAll(".card button[onclick^=openLink]").forEach(b => {
-    if (LINKS[b.getAttribute("onclick").split("'")[1]]) {
-        b.nextElementSibling.textContent = "Official link";
-    }
+document.addEventListener("visibilitychange",()=>{
+ if(!document.hidden&&authReady){
+  refreshMiningState().catch(console.error);
+  if($("referrals").classList.contains("active"))refreshReferralStats();
+  if($("rewards").classList.contains("active"))Promise.allSettled([loadDailyState(),loadRewardHistory()]);
+ }
 });
-
-// NAVIGATION
-function go(n) {
-    showPage(
-        ["mining","community","referrals","profile"][n],
-        document.querySelectorAll("nav button")[n]
-    );
-}
-
-function showPage(id, button) {
-    document.querySelectorAll(".page").forEach(p =>
-        p.classList.remove("active")
-    );
-
-    $(id).classList.add("active");
-
-    document.querySelectorAll("nav button").forEach(b =>
-        b.classList.remove("active")
-    );
-
-    button.classList.add("active");
-    window.scrollTo(0,0);
-
-    if (id === "mining" && authReady) {
-        refreshMiningState().catch(error => {
-            actionMessage =
-                error.message || "Could not refresh mining status.";
-            update();
-        });
-    }
-
-    if (id === "referrals" && authReady) {
-        refreshReferralStats();
-    }
-}
-
-// Refresh after app resumes.
-document.addEventListener("visibilitychange", () => {
-    if (!document.hidden && authReady) {
-        refreshMiningState().catch(error => {
-            actionMessage =
-                error.message || "Could not refresh mining status.";
-            update();
-        });
-
-        if ($("referrals").classList.contains("active")) {
-            refreshReferralStats();
-        }
-    }
-});
-
-// Smooth local timer display.
-setInterval(() => {
-    update();
-}, 1000);
-
-// Refresh authoritative mining state every minute.
-setInterval(() => {
-    if (authReady && !document.hidden) {
-        refreshMiningState().catch(error => {
-            console.error("Periodic mining refresh error:", error);
-        });
-    }
-}, 60000);
-
-// Refresh referral dashboard every five minutes.
-setInterval(() => {
-    if (
-        authReady &&
-        !document.hidden &&
-        $("referrals").classList.contains("active")
-    ) {
-        refreshReferralStats();
-    }
-}, 300000);
+setInterval(update,1000);
+setInterval(()=>{if(authReady&&!document.hidden)refreshMiningState().catch(console.error)},60000);
+setInterval(()=>{if(authReady&&!document.hidden&&$("referrals").classList.contains("active"))refreshReferralStats()},300000);
 
 update();
 connectTelegram();
