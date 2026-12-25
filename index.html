@@ -683,5 +683,32 @@ connectTelegram();
  };
 })();
 </script>
+ <script>
+/* REFERRAL PROGRESS */
+(function(){
+ const count=$("rewardQualifiedReferrals");
+ if(!count)return;
+
+ const box=document.createElement("div");
+ box.innerHTML=`
+  <div class="row"><span>Next milestone</span><b id="refNext"></b></div>
+  <div class="progress-track"><div class="progress-fill" id="refBar"></div></div>`;
+ count.closest(".row").after(box);
+
+ const goals=[[3,30],[5,50],[10,100],[20,300]];
+
+ function render(){
+  const n=Number(count.textContent)||0;
+  const next=goals.find(([friends])=>n<friends);
+  $("refNext").textContent=next
+   ?n+"/"+next[0]+" friends · "+next[1]+" V"
+   :"All milestones reached ✓";
+  $("refBar").style.width=(next?n/next[0]*100:100)+"%";
+ }
+
+ new MutationObserver(render).observe(count,{childList:true});
+ render();
+})();
+</script>
 </body>
 </html>
